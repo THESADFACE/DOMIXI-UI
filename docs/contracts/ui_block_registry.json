@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://domixi.app/schemas/ui-block-registry.v1.json",
+  "title": "DOMIXI Semantic UI Block ID & Class Registry",
+  "description": "Single Source of Truth ánh xạ toàn bộ khối giao diện DOMIXI (ID, CSS class, Flutter Widget/ValueKey, OOP Controller/Interface, Figma Node ID, i18n keys) cho Web, iOS và Android.",
+  "schemaVersion": "1.0.0",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "figma": {
+      "type": "object"
+    },
+    "blocks": {
+      "type": "array"
+    }
+  },
+  "figma": {
+    "fileKey": "Wf9Zmonwx8mpoWtntDRBT2",
+    "fileUrl": "https://www.figma.com/design/Wf9Zmonwx8mpoWtntDRBT2",
+    "tokenCollectionId": "VariableCollectionId:1:2",
+    "pages": {
+      "components": "0:1",
+      "laptop": "1:33",
+      "iphone": "1:34"
+    },
+    "components": {
+      "domixi-cmp-lang-slider": { "setId": "2:14", "vi": "2:2", "en": "2:8" },
+      "domixi-cmp-auth-tabs": { "setId": "2:35", "signInVi": "2:15", "signUpVi": "2:20", "signInEn": "2:25", "signUpEn": "2:30" },
+      "domixi-cmp-primary-btn": "2:36",
+      "domixi-cmp-input-field": "2:38",
+      "domixi-cmp-privacy-badge": "2:42",
+      "domixi-cmp-metric-tile": "2:45",
+      "domixi-cmp-voice-orb": "2:48",
+      "domixi-cmp-voice-orb-compact": "2:61"
+    },
+    "screens": {
+      "domixi-screen-laptop-auth-vi": "3:2",
+      "domixi-screen-laptop-auth-en": "3:56",
+      "domixi-screen-laptop-studio-vi": "5:116",
+      "domixi-screen-laptop-studio-en": "5:242",
+      "domixi-screen-iphone-auth-vi": "6:2",
+      "domixi-screen-iphone-auth-en": "6:54",
+      "domixi-screen-iphone-studio-vi": "7:62",
+      "domixi-screen-iphone-studio-en": "7:173"
+    }
+  },
+  "blocks": [
+    {
+      "id": "domixi-app-root",
+      "constName": "appRoot",
+      "cssClass": "dmx-app-shell",
+      "flutterWidget": "DomixiApp",
+      "scope": "shell",
+      "oopOwner": "DomixiContainer",
+      "figmaNodeName": "domixi-screen-laptop-auth-vi",
+      "figmaNodeId": "3:2",
+      "i18nKeys": []
+    },
+    {
+      "id": "domixi-screen-auth",
+      "constName": "screenAuth",
+      "cssClass": "dmx-screen-auth",
+      "flutterWidget": "DomixiAuthPage",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-screen-laptop-auth-vi",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["auth.eyebrow", "auth.titleSignIn", "auth.titleSignUp"]
+    },
+    {
+      "id": "domixi-screen-studio",
+      "constName": "screenStudio",
+      "cssClass": "dmx-screen-studio",
+      "flutterWidget": "DomixiStudioPage",
+      "scope": "studio",
+      "oopOwner": "DomixiStudioController",
+      "figmaNodeName": "domixi-screen-laptop-studio-vi",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.recorderTitle", "studio.featuresTitle"]
+    },
+    {
+      "id": "domixi-ctrl-lang-slider",
+      "constName": "ctrlLangSlider",
+      "cssClass": "dmx-lang-slider",
+      "flutterWidget": "DomixiLanguageSlider",
+      "scope": "localization",
+      "oopOwner": "LocaleController",
+      "figmaNodeName": "domixi-ctrl-lang-slider",
+      "figmaNodeId": "2:14",
+      "i18nKeys": ["lang.vi", "lang.en", "lang.ariaLabel"]
+    },
+    {
+      "id": "domixi-ctrl-lang-thumb",
+      "constName": "ctrlLangThumb",
+      "cssClass": "dmx-lang-slider__thumb",
+      "flutterWidget": "DomixiLanguageSlider",
+      "scope": "localization",
+      "oopOwner": "LocaleController",
+      "figmaNodeName": "domixi-ctrl-lang-thumb",
+      "figmaNodeId": "2:2",
+      "i18nKeys": []
+    },
+    {
+      "id": "domixi-ctrl-lang-opt-vi",
+      "constName": "ctrlLangOptVi",
+      "cssClass": "dmx-lang-slider__option",
+      "flutterWidget": "DomixiLanguageSlider",
+      "scope": "localization",
+      "oopOwner": "LocaleController",
+      "figmaNodeName": "domixi-ctrl-lang-opt-vi",
+      "figmaNodeId": "2:2",
+      "i18nKeys": ["lang.vi"]
+    },
+    {
+      "id": "domixi-ctrl-lang-opt-en",
+      "constName": "ctrlLangOptEn",
+      "cssClass": "dmx-lang-slider__option",
+      "flutterWidget": "DomixiLanguageSlider",
+      "scope": "localization",
+      "oopOwner": "LocaleController",
+      "figmaNodeName": "domixi-ctrl-lang-opt-en",
+      "figmaNodeId": "2:8",
+      "i18nKeys": ["lang.en"]
+    },
+    {
+      "id": "domixi-block-hero-panel",
+      "constName": "blockHeroPanel",
+      "cssClass": "dmx-hero-panel",
+      "flutterWidget": "VoiceRingsHeroPanel",
+      "scope": "auth",
+      "oopOwner": "VoiceRingsHeroPanel",
+      "figmaNodeName": "domixi-block-hero-panel",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["hero.sanctuaryTag", "hero.headline", "hero.subtitle"]
+    },
+    {
+      "id": "domixi-brand-wordmark",
+      "constName": "brandWordmark",
+      "cssClass": "dmx-hero-panel__wordmark",
+      "flutterWidget": "VoiceRingsHeroPanel",
+      "scope": "brand",
+      "oopOwner": "VoiceRingsHeroPanel",
+      "figmaNodeName": "domixi-brand-wordmark",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["brand.name"]
+    },
+    {
+      "id": "domixi-brand-sanctuary-tag",
+      "constName": "brandSanctuaryTag",
+      "cssClass": "dmx-hero-panel__tag",
+      "flutterWidget": "VoiceRingsHeroPanel",
+      "scope": "brand",
+      "oopOwner": "VoiceRingsHeroPanel",
+      "figmaNodeName": "domixi-brand-sanctuary-tag",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["hero.sanctuaryTag"]
+    },
+    {
+      "id": "domixi-block-voice-rings",
+      "constName": "blockVoiceRings",
+      "cssClass": "dmx-voice-rings",
+      "flutterWidget": "ConcentricVoiceRingsPainter",
+      "scope": "brand",
+      "oopOwner": "VoiceRingsHeroPanel",
+      "figmaNodeName": "domixi-block-voice-rings",
+      "figmaNodeId": "2:48",
+      "i18nKeys": []
+    },
+    {
+      "id": "domixi-hero-headline",
+      "constName": "heroHeadline",
+      "cssClass": "dmx-hero-panel__headline",
+      "flutterWidget": "VoiceRingsHeroPanel",
+      "scope": "auth",
+      "oopOwner": "VoiceRingsHeroPanel",
+      "figmaNodeName": "domixi-hero-headline",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["hero.headline"]
+    },
+    {
+      "id": "domixi-hero-subtitle",
+      "constName": "heroSubtitle",
+      "cssClass": "dmx-hero-panel__subtitle",
+      "flutterWidget": "VoiceRingsHeroPanel",
+      "scope": "auth",
+      "oopOwner": "VoiceRingsHeroPanel",
+      "figmaNodeName": "domixi-hero-subtitle",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["hero.subtitle"]
+    },
+    {
+      "id": "domixi-block-auth-panel",
+      "constName": "blockAuthPanel",
+      "cssClass": "dmx-auth-panel",
+      "flutterWidget": "DomixiAuthPage",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-block-auth-panel",
+      "figmaNodeId": "3:2",
+      "i18nKeys": []
+    },
+    {
+      "id": "domixi-auth-eyebrow",
+      "constName": "authEyebrow",
+      "cssClass": "dmx-auth-panel__eyebrow",
+      "flutterWidget": "DomixiAuthPage",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-auth-eyebrow",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["auth.eyebrow"]
+    },
+    {
+      "id": "domixi-auth-title",
+      "constName": "authTitle",
+      "cssClass": "dmx-auth-panel__title",
+      "flutterWidget": "DomixiAuthPage",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-auth-title",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["auth.titleSignIn", "auth.titleSignUp"]
+    },
+    {
+      "id": "domixi-auth-subtitle",
+      "constName": "authSubtitle",
+      "cssClass": "dmx-auth-panel__subtitle",
+      "flutterWidget": "DomixiAuthPage",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-auth-subtitle",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["auth.subtitleSignIn", "auth.subtitleSignUp"]
+    },
+    {
+      "id": "domixi-ctrl-auth-tabs",
+      "constName": "ctrlAuthTabs",
+      "cssClass": "dmx-segmented-tabs",
+      "flutterWidget": "DomixiAuthModeTabs",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-ctrl-auth-tabs",
+      "figmaNodeId": "2:35",
+      "i18nKeys": ["auth.tabSignIn", "auth.tabSignUp"]
+    },
+    {
+      "id": "domixi-tab-signin",
+      "constName": "tabSignIn",
+      "cssClass": "dmx-segmented-tabs__tab",
+      "flutterWidget": "DomixiAuthModeTabs",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-tab-signin",
+      "figmaNodeId": "2:15",
+      "i18nKeys": ["auth.tabSignIn"]
+    },
+    {
+      "id": "domixi-tab-signup",
+      "constName": "tabSignUp",
+      "cssClass": "dmx-segmented-tabs__tab",
+      "flutterWidget": "DomixiAuthModeTabs",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-tab-signup",
+      "figmaNodeId": "2:20",
+      "i18nKeys": ["auth.tabSignUp"]
+    },
+    {
+      "id": "domixi-form-auth",
+      "constName": "formAuth",
+      "cssClass": "dmx-auth-form",
+      "flutterWidget": "DomixiAuthPage",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-form-auth",
+      "figmaNodeId": "3:2",
+      "i18nKeys": []
+    },
+    {
+      "id": "domixi-field-display-name",
+      "constName": "fieldDisplayName",
+      "cssClass": "dmx-input-group",
+      "flutterWidget": "DomixiLabeledInput",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-cmp-input-field",
+      "figmaNodeId": "2:38",
+      "i18nKeys": ["auth.displayNameLabel", "auth.displayNamePlaceholder"]
+    },
+    {
+      "id": "domixi-input-display-name",
+      "constName": "inputDisplayName",
+      "cssClass": "dmx-input",
+      "flutterWidget": "DomixiLabeledInput",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-cmp-input-field",
+      "figmaNodeId": "2:38",
+      "i18nKeys": ["auth.displayNamePlaceholder"]
+    },
+    {
+      "id": "domixi-field-email",
+      "constName": "fieldEmail",
+      "cssClass": "dmx-input-group",
+      "flutterWidget": "DomixiLabeledInput",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-field-email",
+      "figmaNodeId": "2:38",
+      "i18nKeys": ["auth.emailLabel", "auth.emailPlaceholder"]
+    },
+    {
+      "id": "domixi-input-email",
+      "constName": "inputEmail",
+      "cssClass": "dmx-input",
+      "flutterWidget": "DomixiLabeledInput",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-field-email",
+      "figmaNodeId": "2:38",
+      "i18nKeys": ["auth.emailPlaceholder"]
+    },
+    {
+      "id": "domixi-field-password",
+      "constName": "fieldPassword",
+      "cssClass": "dmx-input-group",
+      "flutterWidget": "DomixiLabeledInput",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-field-password",
+      "figmaNodeId": "2:38",
+      "i18nKeys": ["auth.passwordLabel", "auth.passwordPlaceholder"]
+    },
+    {
+      "id": "domixi-input-password",
+      "constName": "inputPassword",
+      "cssClass": "dmx-input",
+      "flutterWidget": "DomixiLabeledInput",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-field-password",
+      "figmaNodeId": "2:38",
+      "i18nKeys": ["auth.passwordPlaceholder"]
+    },
+    {
+      "id": "domixi-btn-auth-submit",
+      "constName": "btnAuthSubmit",
+      "cssClass": "dmx-btn-primary",
+      "flutterWidget": "DomixiPrimaryButton",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-btn-auth-submit",
+      "figmaNodeId": "2:36",
+      "i18nKeys": ["auth.submitSignIn", "auth.submitSignUp"]
+    },
+    {
+      "id": "domixi-btn-auth-switch-mode",
+      "constName": "btnAuthSwitchMode",
+      "cssClass": "dmx-btn-link",
+      "flutterWidget": "DomixiAuthPage",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-btn-auth-switch-mode",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["auth.switchToSignUp", "auth.switchToSignIn"]
+    },
+    {
+      "id": "domixi-badge-edge-privacy",
+      "constName": "badgeEdgePrivacy",
+      "cssClass": "dmx-privacy-badge",
+      "flutterWidget": "EdgePrivacyBadge",
+      "scope": "privacy",
+      "oopOwner": "EdgeFeatureExtractor",
+      "figmaNodeName": "domixi-badge-edge-privacy",
+      "figmaNodeId": "2:42",
+      "i18nKeys": ["privacy.edgeBadge"]
+    },
+    {
+      "id": "domixi-alert-auth-feedback",
+      "constName": "alertAuthFeedback",
+      "cssClass": "dmx-status-banner",
+      "flutterWidget": "DomixiStatusBanner",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-alert-auth-feedback",
+      "figmaNodeId": "3:2",
+      "i18nKeys": ["auth.errorInvalidEmail", "auth.errorWeakPassword"]
+    },
+    {
+      "id": "domixi-block-topbar",
+      "constName": "blockTopbar",
+      "cssClass": "dmx-topbar",
+      "flutterWidget": "StudioTopBar",
+      "scope": "studio",
+      "oopOwner": "DomixiStudioController",
+      "figmaNodeName": "domixi-block-topbar",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.signOut"]
+    },
+    {
+      "id": "domixi-badge-subject-id",
+      "constName": "badgeSubjectId",
+      "cssClass": "dmx-subject-pill",
+      "flutterWidget": "StudioTopBar",
+      "scope": "privacy",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-badge-subject-id",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.subjectPrefix"]
+    },
+    {
+      "id": "domixi-badge-sync-status",
+      "constName": "badgeSyncStatus",
+      "cssClass": "dmx-sync-pill",
+      "flutterWidget": "StudioTopBar",
+      "scope": "sync",
+      "oopOwner": "VoiceSyncRepository",
+      "figmaNodeName": "domixi-badge-sync-status",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.syncSynced", "studio.syncQueued"]
+    },
+    {
+      "id": "domixi-btn-signout",
+      "constName": "btnSignOut",
+      "cssClass": "dmx-btn-ghost",
+      "flutterWidget": "StudioTopBar",
+      "scope": "auth",
+      "oopOwner": "AuthController",
+      "figmaNodeName": "domixi-btn-signout",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.signOut"]
+    },
+    {
+      "id": "domixi-block-voice-recorder",
+      "constName": "blockVoiceRecorder",
+      "cssClass": "dmx-card-recorder",
+      "flutterWidget": "VoiceRecorderCard",
+      "scope": "voice",
+      "oopOwner": "CaptureAndExtractVoiceUseCase",
+      "figmaNodeName": "domixi-block-voice-recorder",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.recorderTitle", "studio.recorderHint"]
+    },
+    {
+      "id": "domixi-ctrl-record-toggle",
+      "constName": "ctrlRecordToggle",
+      "cssClass": "dmx-btn-record",
+      "flutterWidget": "VoiceRecorderCard",
+      "scope": "voice",
+      "oopOwner": "AudioRecorderGateway",
+      "figmaNodeName": "domixi-ctrl-record-toggle",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.recordStart", "studio.recordStop"]
+    },
+    {
+      "id": "domixi-meter-audio-metrics",
+      "constName": "meterAudioMetrics",
+      "cssClass": "dmx-audio-metrics",
+      "flutterWidget": "VoiceRecorderCard",
+      "scope": "voice",
+      "oopOwner": "EdgeFeatureExtractor",
+      "figmaNodeName": "domixi-meter-audio-metrics",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.metricDuration", "studio.metricSnr"]
+    },
+    {
+      "id": "domixi-badge-buffer-hygiene",
+      "constName": "badgeBufferHygiene",
+      "cssClass": "dmx-hygiene-pill",
+      "flutterWidget": "VoiceRecorderCard",
+      "scope": "privacy",
+      "oopOwner": "RawPcmBuffer",
+      "figmaNodeName": "domixi-badge-buffer-hygiene",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.bufferWiped", "studio.bufferIdle"]
+    },
+    {
+      "id": "domixi-block-edge-features",
+      "constName": "blockEdgeFeatures",
+      "cssClass": "dmx-card-features",
+      "flutterWidget": "EdgeFeatureInspectorCard",
+      "scope": "voice",
+      "oopOwner": "EdgeFeatureExtractor",
+      "figmaNodeName": "domixi-block-edge-features",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.featuresTitle"]
+    },
+    {
+      "id": "domixi-list-feature-metrics",
+      "constName": "listFeatureMetrics",
+      "cssClass": "dmx-feature-grid",
+      "flutterWidget": "EdgeFeatureInspectorCard",
+      "scope": "voice",
+      "oopOwner": "VoiceFeaturePayload",
+      "figmaNodeName": "domixi-list-feature-metrics",
+      "figmaNodeId": "2:45",
+      "i18nKeys": ["studio.featPitch", "studio.featJitter", "studio.featShimmer", "studio.featMfcc", "studio.featSnr"]
+    },
+    {
+      "id": "domixi-block-ai-screening",
+      "constName": "blockAiScreening",
+      "cssClass": "dmx-card-screening",
+      "flutterWidget": "HealthScreeningAdvisoryCard",
+      "scope": "screening",
+      "oopOwner": "HealthRiskGateway",
+      "figmaNodeName": "domixi-block-ai-screening",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.screeningTitle", "studio.screeningDisclaimer"]
+    },
+    {
+      "id": "domixi-btn-run-screening",
+      "constName": "btnRunScreening",
+      "cssClass": "dmx-btn-secondary",
+      "flutterWidget": "HealthScreeningAdvisoryCard",
+      "scope": "screening",
+      "oopOwner": "HealthRiskGateway",
+      "figmaNodeName": "domixi-btn-run-screening",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.runScreening"]
+    },
+    {
+      "id": "domixi-badge-non-diagnostic",
+      "constName": "badgeNonDiagnostic",
+      "cssClass": "dmx-advisory-disclaimer",
+      "flutterWidget": "HealthScreeningAdvisoryCard",
+      "scope": "privacy",
+      "oopOwner": "HealthScreeningAdvisory",
+      "figmaNodeName": "domixi-badge-non-diagnostic",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.screeningDisclaimer"]
+    },
+    {
+      "id": "domixi-block-tree-minigame",
+      "constName": "blockTreeMinigame",
+      "cssClass": "dmx-card-garden",
+      "flutterWidget": "TreeStreakGardenCard",
+      "scope": "minigame",
+      "oopOwner": "MinigameEngine",
+      "figmaNodeName": "domixi-block-tree-minigame",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.gardenTitle", "studio.streakLabel"]
+    },
+    {
+      "id": "domixi-visual-tree-stage",
+      "constName": "visualTreeStage",
+      "cssClass": "dmx-tree-stage",
+      "flutterWidget": "TreeStreakGardenCard",
+      "scope": "minigame",
+      "oopOwner": "TreeStreakGame",
+      "figmaNodeName": "domixi-visual-tree-stage",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["garden.seed", "garden.sprout", "garden.sapling", "garden.mature", "garden.blooming"]
+    },
+    {
+      "id": "domixi-metric-streak-count",
+      "constName": "metricStreakCount",
+      "cssClass": "dmx-streak-counter",
+      "flutterWidget": "TreeStreakGardenCard",
+      "scope": "minigame",
+      "oopOwner": "TreeStreakGame",
+      "figmaNodeName": "domixi-metric-streak-count",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.streakLabel"]
+    },
+    {
+      "id": "domixi-block-sync-queue",
+      "constName": "blockSyncQueue",
+      "cssClass": "dmx-card-sync-queue",
+      "flutterWidget": "OfflineSyncQueueCard",
+      "scope": "sync",
+      "oopOwner": "VoiceSyncRepository",
+      "figmaNodeName": "domixi-block-sync-queue",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.syncQueueTitle"]
+    },
+    {
+      "id": "domixi-list-sync-items",
+      "constName": "listSyncItems",
+      "cssClass": "dmx-sync-list",
+      "flutterWidget": "OfflineSyncQueueCard",
+      "scope": "sync",
+      "oopOwner": "VoiceSyncRepository",
+      "figmaNodeName": "domixi-list-sync-items",
+      "figmaNodeId": "5:116",
+      "i18nKeys": ["studio.syncStatusSynced", "studio.syncStatusQueued"]
+    }
+  ]
+}

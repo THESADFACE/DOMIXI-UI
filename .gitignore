@@ -1,1 +1,16 @@
 *.exe
+__pycache__/
+*.py[cod]
+
+# Local secrets & MCP configs (Rule #4 — NEVER commit)
+.env
+.env.*
+!.env.example
+.mcp.json
+.cursor/mcp.json
+serviceAccountKey*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+.pre_deploy_verified
+

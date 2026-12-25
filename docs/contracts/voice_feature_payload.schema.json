@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://domixi.app/schemas/voice-feature-payload.v1.json",
+  "title": "DOMIXI Edge Voice Feature Payload",
+  "description": "Hợp đồng dữ liệu dùng chung giữa Flutter Edge Extractor, Cloud Firestore và Python AI Service. Nghiêm cấm chứa raw audio (Strict Edge-First Privacy — Rule #4 & Rule #5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "idempotencyKey",
+    "pseudonymousSubjectId",
+    "recordedAtUtc",
+    "clientTimezoneOffsetMinutes",
+    "platform",
+    "extractorVersion",
+    "audioMetrics",
+    "features"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Phiên bản contract SemVer để đảm bảo tương thích Dart <-> Python."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUID v4 chống đồng bộ trùng lặp khi offline queue retry."
+    },
+    "pseudonymousSubjectId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "Mã định danh ẩn danh (không chứa email, tên thật hoặc số điện thoại)."
+    },
+    "recordedAtUtc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Thời điểm ghi âm theo chuẩn ISO-8601 UTC."
+    },
+    "clientTimezoneOffsetMinutes": {
+      "type": "integer",
+      "minimum": -720,
+      "maximum": 840,
+      "description": "Độ lệch múi giờ cục bộ (phút) để tính ngày streak chính xác theo người dùng."
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["web", "ios", "android"],
+      "description": "Nền tảng thiết bị biên thực hiện trích xuất."
+    },
+    "extractorVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Phiên bản thuật toán/model trích xuất đặc trưng trên thiết bị biên."
+    },
+    "audioMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["durationMs", "sampleRateHz", "snrDb"],
+      "properties": {
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 300000
+        },
+        "sampleRateHz": {
+          "type": "integer",
+          "enum": [16000, 22050, 44100, 48000]
+        },
+        "snrDb": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": 120,
+          "description": "Signal-to-Noise Ratio ước lượng trên biên để lọc mẫu quá nhiễu."
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mfccMean", "mfccStd", "pitchF0Hz", "jitterPercent", "shimmerPercent"],
+      "properties": {
+        "mfccMean": {
+          "type": "array",
+          "minItems": 13,
+          "maxItems": 40,
+          "items": { "type": "number" }
+        },
+        "mfccStd": {
+          "type": "array",
+          "minItems": 13,
+          "maxItems": 40,
+          "items": { "type": "number" }
+        },
+        "pitchF0Hz": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 1000
+        },
+        "jitterPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "shimmerPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "embedding": {
+          "type": "array",
+          "minItems": 32,
+          "maxItems": 512,
+          "items": { "type": "number" },
+          "description": "Vector đặc trưng bổ sung từ model biên (tùy chọn)."
+        }
+      }
+    }
+  }
+}

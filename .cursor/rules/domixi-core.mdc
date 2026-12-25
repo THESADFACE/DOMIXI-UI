@@ -1,0 +1,15 @@
+---
+description: DOMIXI Core Rule Set — 5 non-negotiable engineering, documentation, OOP, privacy/security, data-flow, and MCP rules.
+alwaysApply: true
+---
+
+# DOMIXI Cursor Rule Bridge
+
+Tuân thủ toàn bộ quy tắc gốc tại `AGENTS.md` và 6 file chi tiết trong `.agents/rules/`:
+
+1. **Rule #1 (Spec & Versioning)**: Đọc `.agents/rules/01-spec-and-versioning.md` — đối chiếu `docs/SPEC.md` & `docs/proposals/` trước khi code; luôn chạy `scripts/create_release_snapshot.sh vX.Y.Z` và `scripts/pre_deploy_check.sh vX.Y.Z` trước mọi lần deploy thật.
+2. **Rule #2 (Update Review Docs)**: Đọc `.agents/rules/02-update-documentation.md` — mọi PR/đợt cập nhật bắt buộc tạo file tiếng Việt `docs/updates/YYYY-MM-DD_vX.Y.Z_<slug>.md` theo `docs/updates/_TEMPLATE.md` (có Mermaid + chi tiết input/output/logic từng class/hàm).
+3. **Rule #3 (OOP & Consistency)**: Đọc `.agents/rules/03-oop-and-architecture.md` — Feature-First Clean Architecture + SOLID + Abstract Interfaces (`MinigameEngine`, `EdgeFeatureExtractor`, `VoiceSyncRepository`, `HealthRiskAnalyzer`) + Figma Design Tokens (cấm hardcode `.offset(x, y)`).
+4. **Rule #4 (Strict Edge-First Privacy & Security Tests)**: Đọc `.agents/rules/04-privacy-and-security.md` — cấm gửi raw audio mặc định; xóa buffer âm thanh ngay sau trích xuất biên; bắt buộc pass Firestore Rules Emulator test, Auth/IDOR test, secret scan & SAST trước deploy.
+5. **Rule #5 (Data Flow Integrity)**: Đọc `.agents/rules/05-data-flow-contracts.md` — Schema-First contracts trong `docs/contracts/`, Offline-first Queue không mất streak, Integration/E2E tests cho luồng chính.
+6. **Figma & MCP Workflow**: Đọc `.agents/rules/06-figma-and-mcp-workflow.md` và `docs/MCP_SETUP.md`.

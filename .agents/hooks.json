@@ -1,0 +1,17 @@
+{
+  "domixi-pre-deploy-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "../scripts/pre_deploy_gate.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

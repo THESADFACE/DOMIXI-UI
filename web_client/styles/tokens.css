@@ -1,0 +1,37 @@
+/* Synchronized 1-to-1 with Figma Collection `DOMIXI Tokens` (VariableCollectionId:1:2) */
+:root {
+  --dmx-color-bg-canvas: #F7F5F2;
+  --dmx-color-bg-card: #FFFCFA;
+  --dmx-color-bg-segmented-track: #EDE6DE;
+  --dmx-color-bg-studio-wine: #302126;
+  --dmx-color-brand-burgundy: #853D3D;
+  --dmx-color-voice-terracotta: #EB9C82;
+  --dmx-color-voice-peach: #F2B59E;
+  --dmx-color-voice-spark: #FFE3C7;
+  --dmx-color-garden-sage: #426F5B;
+  --dmx-color-garden-mist: #E3EDE5;
+  --dmx-color-text-primary: #302126;
+  --dmx-color-text-muted: #756661;
+  --dmx-color-text-placeholder: #8C8078;
+  --dmx-color-text-on-dark: #FFF7F2;
+  --dmx-color-text-on-dark-muted: #E8CCC2;
+  --dmx-color-border-subtle: #E8DDD6;
+  --dmx-color-border-wine-ring: #5C4045;
+  --dmx-color-status-warning-bg: #FDF6E7;
+  --dmx-color-status-warning-text: #8A5A19;
+
+  --dmx-spacing-xs: 4px;
+  --dmx-spacing-sm: 8px;
+  --dmx-spacing-md: 16px;
+  --dmx-spacing-lg: 24px;
+  --dmx-spacing-xl: 32px;
+  --dmx-spacing-2xl: 48px;
+
+  --dmx-radius-sm: 9px;
+  --dmx-radius-md: 11px;
+  --dmx-radius-lg: 18px;
+  --dmx-radius-xl: 28px;
+  --dmx-radius-pill: 999px;
+
+  --dmx-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
