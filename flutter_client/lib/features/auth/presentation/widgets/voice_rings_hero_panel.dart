@@ -95,15 +95,24 @@ class VoiceRingsHeroPanel extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        copy.brandName,
-                        key: const ValueKey(DomixiUiIds.brandWordmark),
-                        style: TextStyle(
-                          fontSize: compact ? 28 : 39,
-                          fontWeight: FontWeight.w700,
-                          color: DomixiTokens.textOnDark,
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            copy.brandName,
+                            key: const ValueKey(DomixiUiIds.brandWordmark),
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: compact ? 22 : 34,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.8,
+                              color: DomixiTokens.textOnDark,
+                            ),
+                          ),
                         ),
                       ),
+                      const SizedBox(width: 8),
                       if (topRightControl != null)
                         topRightControl!
                       else
@@ -113,6 +122,7 @@ class VoiceRingsHeroPanel extends StatelessWidget {
                             key: const ValueKey(DomixiUiIds.brandSanctuaryTag),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.right,
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -123,7 +133,7 @@ class VoiceRingsHeroPanel extends StatelessWidget {
                         ),
                     ],
                   ),
-                  if (compact) const SizedBox(height: 96),
+                  if (compact) const SizedBox(height: 64),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

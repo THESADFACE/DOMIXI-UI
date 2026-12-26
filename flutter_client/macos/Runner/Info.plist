@@ -27,7 +27,7 @@
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>DOMIXI cần quyền Micro để thu âm và trích xuất đặc trưng giọng nói ngay trên thiết bị của bạn (0 byte âm thanh thô được gửi lên máy chủ).</string>
+	<string>D.O.M.I.X.I cần quyền Micro để thu âm và trích xuất đặc trưng giọng nói ngay trên thiết bị của bạn (0 byte âm thanh thô được gửi lên máy chủ).</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

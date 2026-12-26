@@ -267,14 +267,14 @@ class TranslationStrategy {
 class VietnameseTranslationStrategy extends TranslationStrategy {
   constructor() {
     super('vi', {
-      'brand.name': 'domixi.',
+      'brand.name': 'D.O.M.I.X.I',
       'lang.vi': 'VI',
       'lang.en': 'EN',
       'lang.ariaLabel': 'Chuyển đổi ngôn ngữ Tiếng Việt / Tiếng Anh',
       'hero.sanctuaryTag': 'KHÔNG GIAN CÁ NHÂN',
       'hero.headline': 'Một góc nhỏ\nđể lắng nghe mình.',
       'hero.subtitle': 'Ghi lại giọng nói. Hiểu mình hơn mỗi ngày.',
-      'auth.eyebrow': '•  TÀI KHOẢN DOMIXI',
+      'auth.eyebrow': '•  TÀI KHOẢN D.O.M.I.X.I',
       'auth.titleSignIn': 'Chào mừng trở lại',
       'auth.titleSignUp': 'Bắt đầu hành trình',
       'auth.subtitleSignIn': 'Đăng nhập để mở nhật ký giọng nói của bạn.',
@@ -372,7 +372,7 @@ class VietnameseTranslationStrategy extends TranslationStrategy {
       'symptom.soreThroat': 'Đau / rát họng',
       'symptom.fatigue': 'Mệt giọng',
       'symptom.dyspnea': 'Khó thở / Khò khè',
-      'safety.emergencyDyspnea': 'CẢNH BÁO AN TOÀN Y TẾ: Bạn vừa ghi nhận triệu chứng khó thở/khò khè. Nếu khó thở nghiêm trọng hoặc không thể nói trọn câu, hãy DỪNG ứng dụng và tìm hỗ trợ y tế khẩn cấp ngay lập tức. DOMIXI không đánh giá mức độ nguy hiểm hay chẩn đoán bệnh.',
+      'safety.emergencyDyspnea': 'CẢNH BÁO AN TOÀN Y TẾ: Bạn vừa ghi nhận triệu chứng khó thở/khò khè. Nếu khó thở nghiêm trọng hoặc không thể nói trọn câu, hãy DỪNG ứng dụng và tìm hỗ trợ y tế khẩn cấp ngay lập tức. D.O.M.I.X.I không đánh giá mức độ nguy hiểm hay chẩn đoán bệnh.',
 
       'journal.title': 'Nhật ký Giọng nói & Nghe đối chiếu A/B',
       'journal.subtitle': 'Chỉ cho phép đối chiếu A/B giữa hai bản thu cùng nhiệm vụ. Ngày trống hiển thị trung thực.',
@@ -474,21 +474,29 @@ class VietnameseTranslationStrategy extends TranslationStrategy {
       'studio.syncStatusQueued': 'Đang chờ mạng',
       'screening.normal_variation': 'Biến thiên giọng bình thường',
       'screening.mild_vocal_fatigue_signal': 'Ghi nhận dấu hiệu mỏi giọng nhẹ (tham khảo)',
+      'screening.hoarseness_vocal_signal': 'Phát hiện dấu hiệu khàn giọng / độ ráp phổ âm (tham khảo)',
+      'screening.respiratory_rhythm_signal': 'Ghi nhận biến thiên nhịp ngắt hơi / cộng hưởng hô hấp (tham khảo)',
       'screening.noisy_environment_recheck': 'Môi trường nhiễu — nên thu lại ở nơi yên tĩnh',
+      'study.optInActive': 'Opt-in Nghiên cứu: Đang bật (chỉ gửi vector biên ẩn danh, loại trừ Demo)',
+      'study.saved': 'Đã đóng góp bản ghi nghiên cứu ẩn danh (opt-in)',
+      'study.deduplicated': 'Bản ghi nghiên cứu đã được đồng bộ trước đó (chống trùng lặp)',
+      'study.queuedStudyLocal': 'Nghiên cứu ngoại tuyến — đã xếp hàng cục bộ, nhật ký & cây vẫn được lưu',
+      'study.blockedByPolicy': 'Không gửi nghiên cứu theo chính sách bảo mật (Demo / Chặn QC / Chưa Opt-in)',
+      'study.summaryCount': 'Tổng bản ghi nghiên cứu đã lưu',
     });
   }
 }
 class EnglishTranslationStrategy extends TranslationStrategy {
   constructor() {
     super('en', {
-      'brand.name': 'domixi.',
+      'brand.name': 'D.O.M.I.X.I',
       'lang.vi': 'VI',
       'lang.en': 'EN',
       'lang.ariaLabel': 'Switch language between Vietnamese and English',
       'hero.sanctuaryTag': 'PERSONAL SANCTUARY',
       'hero.headline': 'A quiet corner\nto listen within.',
       'hero.subtitle': 'Capture your voice. Understand yourself each day.',
-      'auth.eyebrow': '•  DOMIXI ACCOUNT',
+      'auth.eyebrow': '•  D.O.M.I.X.I ACCOUNT',
       'auth.titleSignIn': 'Welcome back',
       'auth.titleSignUp': 'Begin your journey',
       'auth.subtitleSignIn': 'Sign in to open your personal voice journal.',
@@ -503,7 +511,7 @@ class EnglishTranslationStrategy extends TranslationStrategy {
       'auth.passwordPlaceholder': 'Enter your password',
       'auth.submitSignIn': 'Sign In →',
       'auth.submitSignUp': 'Create Account →',
-      'auth.switchToSignUp': 'New to Domixi? Sign Up',
+      'auth.switchToSignUp': 'New to D.O.M.I.X.I? Sign Up',
       'auth.switchToSignIn': 'Already have an account? Sign In',
       'auth.demoEntry': 'Enter Demo Mode (1-Click) →',
       'auth.passwordHint': 'At least 8 characters',
@@ -586,7 +594,7 @@ class EnglishTranslationStrategy extends TranslationStrategy {
       'symptom.soreThroat': 'Sore throat',
       'symptom.fatigue': 'Vocal fatigue',
       'symptom.dyspnea': 'Shortness of breath / Wheezing',
-      'safety.emergencyDyspnea': 'URGENT SAFETY NOTICE: You reported breathing difficulty or wheezing. If breathing is severe or you cannot speak full sentences, STOP using this app and seek immediate emergency medical care. DOMIXI does not assess severity or diagnose conditions.',
+      'safety.emergencyDyspnea': 'URGENT SAFETY NOTICE: You reported breathing difficulty or wheezing. If breathing is severe or you cannot speak full sentences, STOP using this app and seek immediate emergency medical care. D.O.M.I.X.I does not assess severity or diagnose conditions.',
 
       'journal.title': 'Personal Voice Journal & A/B Replay',
       'journal.subtitle': 'A/B comparison strictly pairs recordings from the same task. Empty days are displayed honestly.',
@@ -688,7 +696,15 @@ class EnglishTranslationStrategy extends TranslationStrategy {
       'studio.syncStatusQueued': 'Queued offline',
       'screening.normal_variation': 'Normal voice variation',
       'screening.mild_vocal_fatigue_signal': 'Mild vocal fatigue signal (advisory only)',
+      'screening.hoarseness_vocal_signal': 'Elevated vocal roughness / hoarseness pattern (advisory only)',
+      'screening.respiratory_rhythm_signal': 'Speaking-rhythm pause or respiratory resonance variation (advisory only)',
       'screening.noisy_environment_recheck': 'Noisy environment — please re-record in a quieter spot',
+      'study.optInActive': 'Study Opt-In: Enabled (anonymized edge vectors only, Demo excluded)',
+      'study.saved': 'Anonymized opt-in study record saved',
+      'study.deduplicated': 'Study record already synced (idempotent deduplication)',
+      'study.queuedStudyLocal': 'Study endpoint offline — queued locally without affecting journal or streak',
+      'study.blockedByPolicy': 'Skipped study submission per privacy policy (Demo / QC blocked / Opt-out)',
+      'study.summaryCount': 'Stored study records summary',
     });
   }
 }
@@ -888,6 +904,167 @@ class AuthController {
   }
 }
 
+// ---- voice/edge_extractor_weights_v1.mjs ----
+// GENERATED / SYNCHRONIZED FROM backend_ai/artifacts/edge_voice_extractor_v1.json
+// Seed: 20261226 | Provenance: benchmark_synthetic_pilot
+const EDGE_EXTRACTOR_WEIGHTS_V1 = Object.freeze({
+  schemaVersion: "1.0.0",
+  extractorVersion: "0.4.0",
+  dspConfig: Object.freeze({
+    "targetSampleRateHz": 16000,
+    "frameSize": 512,
+    "hopSize": 160,
+    "maxFrames": 1500,
+    "preEmphasis": 0.97,
+    "melBands": 26,
+    "mfccCount": 13,
+    "fLowHz": 80.0,
+    "fHighHz": 7600.0,
+    "f0MinHz": 65.0,
+    "f0MaxHz": 450.0,
+    "voicingCorrThreshold": 0.45
+}),
+  domainIndices16: Object.freeze([29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]),
+  scalerMean49: Object.freeze([
+    -38.87979727530123,
+    2.1061954647828762,
+    3.346048039244823,
+    -1.1811119863434385,
+    1.0119069141265482,
+    0.05304777874451594,
+    -0.6347346636845336,
+    -0.3574066366186516,
+    0.10525980020089819,
+    -0.048862771478693834,
+    -0.05240094081352162,
+    -0.09756320389099234,
+    0.03895587060694466,
+    1.803705108424309,
+    1.0705258938083697,
+    0.6146251557830519,
+    0.8705873625171993,
+    0.8177924931825094,
+    0.5947320655301395,
+    0.6462461934214774,
+    0.4924447223311902,
+    0.5360490378189773,
+    0.3985452835156339,
+    0.35137200655185197,
+    0.3115718398722483,
+    0.29192450475484333,
+    170.12651171524894,
+    16.48935835288462,
+    5.497901368651047,
+    0.9828804744239985,
+    0.031647377795826485,
+    0.2501387691214732,
+    2.3558672857161747,
+    18.77400138518244,
+    2.533886559554872,
+    2.549634400264559,
+    3.974091414024304,
+    0.05432864043883607,
+    -0.6088123001503414,
+    0.293310740201338,
+    8.91035362371689,
+    36.910369332305415,
+    49.375952908444816,
+    0.10763716290299061,
+    0.02298189643282058,
+    0.2492075138199373,
+    -2.3252300170493196,
+    0.43372734203406216,
+    27.300085486403745
+]),
+  scalerStd49: Object.freeze([
+    4.822194603869637,
+    3.3622193576507473,
+    0.985498222359202,
+    0.7549166631326212,
+    0.598838939568448,
+    0.7389103777252132,
+    0.44760783415462896,
+    0.33225185744362845,
+    0.4453633566932933,
+    0.4431689182236946,
+    0.46247341733244013,
+    0.2843841734764646,
+    0.4112233914173463,
+    0.6264063015123883,
+    0.6210274178173367,
+    0.10033226845888636,
+    0.13628452626506307,
+    0.10632051407307587,
+    0.08106796188150006,
+    0.0960257126011872,
+    0.12101522377847677,
+    0.10304103052022236,
+    0.0945458681046273,
+    0.12765447684310516,
+    0.10979385427435999,
+    0.08734012463504774,
+    36.20312113790131,
+    12.979008015965432,
+    1.290643079679262,
+    0.025272841154058426,
+    0.04426619718711572,
+    0.38978996149153483,
+    1.380578433310342,
+    7.38182183424073,
+    1.0389279719563704,
+    1.959545724719891,
+    2.630803115751551,
+    0.02722572376430599,
+    0.6759768555492226,
+    0.2671961728616318,
+    2.697291044707919,
+    16.49626100477063,
+    48.25249546390604,
+    0.05220900508824223,
+    0.006791538636942022,
+    0.09496777135174578,
+    0.3188799975264705,
+    0.24903359982850146,
+    2.8147105298960047
+]),
+  projectionWeights16x49: Object.freeze([
+    Object.freeze([0.12872155607677924, 0.01824047619987133, -0.04582147511650248, -0.07331843075738967, -0.07061037015843433, -0.048934310201011896, 0.017655995258959584, -0.02088403467657233, 0.002067263044449994, -0.014879353933794998, 0.05778997852828276, 0.03218545129896928, -0.03382539924546774, 0.09842976366497734, -0.09503102178314654, -0.028476859750551562, -0.030406077621189836, -0.008169908101064799, -0.01600152548907558, -0.02732951960783751, -0.010821770672925305, -0.031708755573429316, -0.027610108893914756, -0.029238379803593215, -0.03150766782899275, -0.029179149433884558, -0.009082556578112043, 0.040926518938246156, 0.17934291379982703, 0.03201481119292371, -0.03939523618753569, -0.012494247708703533, 0.03375419118921145, 0.028125463367881645, -0.09723325796698269, 0.06467443683632428, 0.14938255955124413, 0.09004069993825499, 0.03741965383597286, 0.1133022410292552, -0.1729330750600971, -0.026460610923344383, -0.08828838619534247, 0.10396513865406747, 0.12408033479159815, 0.13619766483684792, -0.11759928522286045, -0.039244613310656484, -0.13685278271472712]),
+    Object.freeze([-0.1078162700146256, 0.022445472069617292, 0.01277363387956144, 0.04282721015294012, 0.005666764631370785, -0.002096878517230213, -0.0017227420234331968, 0.010312059046507602, 0.013737078417594665, -0.011891311933409438, -0.02249457799274252, -0.024542208696213597, -0.02674211856673334, 0.038956772619191574, -0.018085918436185004, 0.11687507553928568, 0.08398659179210821, 0.05833153596568131, 0.010999261906696532, 0.053979007270363207, 0.11227283420303612, 0.005137732421365367, 0.11754155578520327, 0.05295300880032333, 0.0060525196925870365, 0.10419325513617113, -0.005401530401650044, -0.0736500652066658, 0.059697242879914576, -0.19472918065305667, 0.21392550653256154, 0.1550192932392721, -0.010823086161828468, -0.010211618941289734, -0.008471161845296428, -0.02710356656111976, -0.01711108664203067, 0.06590174267463107, -0.030982769460196246, -0.024010540486830198, 0.0080152884760386, 0.011748107872923828, 0.027880835630675907, -0.033759835132819986, 0.08171231903193943, -0.03612085841333133, -0.05516980213427802, 0.1742720996706089, 0.002509573484816138]),
+    Object.freeze([-0.028814121069703203, 0.05378493440505312, -0.029462624105190762, 0.038384612469019835, 0.028713155942569926, 0.018057328502691233, 0.00521947192751229, -0.002129116655701875, -0.004368271095872419, 0.0024612911182787106, -0.0035097308631758923, 0.010090173333987446, 0.019085452213396064, -0.09841537585386091, -0.04226447158463261, -0.0427899352050497, -0.01770129719970212, -0.029018863543954675, -0.030197453115062233, -0.012144993437289342, -0.01776680884791663, -0.012010414931138344, -0.03244493810558613, -0.029059200059344686, -0.032833336909671766, -0.044599199521596675, 0.009719573862974146, 0.017877706541532732, -0.06139815555338707, 0.06525151392463258, -0.05942316245877407, -0.05209209794623854, 0.038809137451910704, 0.08827172985405515, -0.049171481057222834, -0.05332833978391851, -0.06570616595552548, -0.0790767287140599, -0.05266338111022202, -0.053503789884797884, 0.0216180741639236, 0.005306069686339524, -0.006850619119106994, -0.03969524164878665, -0.09303845140031801, 0.020894180845913206, 0.07719814982514632, -0.06763602093548568, 0.07220853029105793]),
+    Object.freeze([-0.0020530454242942324, 0.01416008810464707, 0.003952981985339661, 0.0628778659770316, 0.010054782791617412, -0.003387887350933898, 0.017371314586896804, 0.05104339191147939, 0.026330153556271968, 0.00560532015623646, -0.010008540195168378, -0.032572060334675766, -0.016385619351454203, 0.06431491025509982, 0.13828383652900583, 0.031178387010820846, 0.010085594457384398, 0.0022620593923345883, 0.026970816015888348, 0.02250788597433046, 0.008662001260919427, 0.016828917336653225, 0.07525093748806047, 0.06736449691225266, 0.058315017765529435, 0.06526676526643546, 0.0039116472405737466, -0.036478459144197777, 0.048197213042303975, -0.12750421943393622, 0.13198906165839075, 0.07089711872098768, -0.11302710225804267, -0.03165355199497496, 0.11012671280229779, -0.08188541291681721, 0.028317525745929356, -0.011248091397107293, 0.0046347084912008564, 0.0257464447840984, 0.026857987102063857, -0.005147412800140682, 0.014859527248977534, -0.04744754648297438, 0.032292686870838486, -0.11450440576487181, -0.037574690684954865, 0.13005087132832438, -0.04863030030744009]),
+    Object.freeze([-0.06037301724673404, 0.008334857782527953, -0.08054010521489262, 0.06090127377884911, 0.0037072241714978843, 0.024189361600918082, 0.004210336032833317, 0.010424158772788386, 0.011604430632858619, 0.0015388001940083032, -0.025453357614220032, -0.0005085373524204504, 0.00905652633498336, -0.03654334255682101, 0.009178575990962518, -0.01972548677700692, 0.0021917503226629217, -0.011140388522048288, -0.015812439572132426, 0.007613775880050986, -0.012288073160254433, 0.00789843557267264, -0.014288942401331446, -0.008885138104860066, -0.00014039738180066612, -0.004861051723731205, 0.014339922038744566, 0.004676987066433954, -0.09520077491725036, 0.01527384681761389, -0.034508170398209775, -0.04038749021417642, 0.005352487710292166, 0.22553380937178627, -0.007483199622747695, -0.008336748754789665, -0.1920792362822659, -0.024248029880244038, -0.10992254553082806, -0.13735977460288637, 0.06586198862203237, 0.018643605766862498, 0.00019131895473455154, -0.12310442028798046, -0.1834340727742521, -0.0142882540650328, 0.01429412384861415, -0.017204925811431716, 0.04491895418229441]),
+    Object.freeze([0.03291337494633936, 0.0006389157424228326, -0.01228780781006155, -0.013328247286868924, 0.02303350999945579, 0.010918753266026034, 0.0057343961305582475, -0.01618994945223069, -0.016862857410231812, 0.012176772973525506, 0.022347912159130134, 0.01901826962588924, 0.02132142961419832, -0.10211359132267739, -0.0773800410601944, -0.06827580533428587, -0.033992622053850244, -0.04727220334559836, -0.03501406644274325, -0.030989468179704858, -0.030802484530290854, -0.02738900797255263, -0.05065853769285298, -0.040002131682942886, -0.053897148029229125, -0.07852476401699636, 0.004540427340178836, 0.03689387441024175, -0.05513089193685861, 0.09592007368873544, -0.10322565983295354, -0.08479564167661502, 0.06751302368436281, 0.05751625295470061, -0.06581977549296178, 0.004207813864470132, -0.012810132886412738, -0.04096533768553871, 0.003640539789143524, 0.0034946985206112946, -0.0026949228080006713, -0.002746195131909238, -0.01463000098638048, 0.014404906981496608, -0.07201154310003288, 0.07190814663581832, 0.08382854976359928, -0.11743719133098578, 0.060297022594990916]),
+    Object.freeze([-0.07076843896854038, 0.01919782982479237, 0.00377819417735935, 0.042347389877478187, -0.019685937165427197, -0.012028528424603994, -0.013369176487621003, 0.03842251546641201, 0.04432250241629151, -0.022532768850965713, -0.05751126284701805, -0.030737085971582097, -0.013495127042339504, 0.09938377302212467, 0.12488052006029184, 0.1630087240301445, 0.10469726505204403, -0.00027457093467054205, 0.0060761037665525265, 0.03508691918118577, -0.048750798494465314, 0.09462374364951764, 0.12268504418082614, -0.00887941625779824, 0.06119565104085325, 0.030855602349770136, 0.003252436747181253, -0.07786357342706882, 0.09050192072267567, -0.21089575246181025, 0.033978610273808996, 0.13204028638612803, -0.029657871735673937, -0.08427551740092905, 0.12161125781819186, -0.02612193015322807, -0.006264318800488992, 0.03297113008490266, -0.022998702662502542, -0.01596199829347166, 0.01945541698655293, 0.010983100705202845, 0.025276868078545296, -0.04298580411051881, 0.032220335253278984, 0.014443956138676915, -0.22735373928735741, -0.02888949404001198, 0.028116388195585686]),
+    Object.freeze([-0.17629953091910938, 0.2928165036963758, 0.05084781818945428, 0.2815302992414218, 0.04503463056093056, 0.013442460883651216, 0.006078744626235582, 0.0516070240431334, 0.022417783027515726, -0.02202585351745243, -0.05574091039278704, 0.0399476784295364, 0.06082701990634647, -0.05683747595941986, 0.1794305468189519, 0.023844211256794236, 0.029534095601908086, -0.012147583806586716, 0.009595867195295635, 0.01754027376789005, 0.022295705000236532, 0.0391753467717053, 0.00733087298370282, 0.03370659809713646, 0.007773651665475876, 0.010160658070570653, 0.011130251764376339, -0.017485182284783303, -0.1499765666865403, -0.008901401300426338, 0.033306334191172224, 0.014165894071808299, 0.003896616721543875, 0.20933312682812139, 0.08125260410264445, -0.1335864006609237, -0.2348251444713008, 0.07429070562880129, 0.09204651288447732, -0.09995327818242196, 0.01764580057585606, -0.04769067809411781, 0.04625968704607753, 0.0030894456723335392, -0.06963336818393503, 0.019717497471855548, 0.06759746831433436, 0.011276323827683975, 0.07668814964469726]),
+    Object.freeze([0.054680199336870225, -0.09393077338113191, 0.04106188210281244, -0.07462303009545374, -0.023804520652790515, -0.02381065847798233, -0.0028550401907849535, 0.004004749034301794, 0.003606380101860686, -0.0017686200122939866, 0.009171848079037906, -0.011139502504354758, -0.024302830259717845, 0.08281171375897416, 0.005234547281559803, 0.07115984013235808, 0.01096934050356956, 0.03172781587410441, 0.034777817562819335, 0.009309367856368185, 0.0071173813460637695, 0.008742408294403842, 0.03848598022140836, 0.03836748600719166, 0.0602060106512407, 0.032228980424025826, -0.016658871652480024, -0.022260381317662926, 0.11478131303421685, -0.04232174573149232, 0.040212644289261405, 0.08229256058833319, -0.032106012438784484, -0.13759933388078388, 0.05890220449213969, 0.09079081495076013, 0.11628031436539586, 0.1243398507572697, 0.09040748406255096, 0.09263102515302121, -0.037362951876559324, -0.01169099123996435, 0.005461290312751564, 0.06849602975248018, 0.15746396453813422, -0.009816522865486583, -0.08075783558693352, 0.12423690441588954, -0.13678806908473387]),
+    Object.freeze([-0.1822271449105093, 0.02061197488524276, 0.011657118390743777, 0.043487526851377814, -0.04419845229085051, -0.018016059209990946, 0.020138122918983762, 0.000432358616138176, 0.09375394757155539, -0.02383070801597664, -0.04058502408786988, -0.01033068973543359, -0.030777643358909836, -0.01319085523863836, -0.04087009470661562, 0.061151006001946694, 0.10064820534802507, -0.015447501558921184, 0.11641228925570693, 0.005070027955382069, 0.019742417314176225, -0.061976337637595115, 0.12382577858764345, 0.19821861798463616, -0.06360587045460626, 0.16247978458841789, -0.001093600073899521, -0.0433089602837205, -0.006499736886586585, -0.023816273050142445, 0.013148877468233127, -0.010375977222035856, -0.13691284056700012, -0.058449723850177715, 0.07173917414316522, -0.06265433044744405, -0.023085647531083744, 0.008672494261130351, -0.08505717528806687, 0.004057059681443067, 0.020739379066461068, 0.0016658302070083368, 0.018079029982061116, -0.14916119677854595, 0.10460936821726088, -0.1368951341969127, -0.06580595700727578, 0.19694407838393066, -0.14623486986464573]),
+    Object.freeze([-0.0699299781197384, 0.12222067957746052, -0.04216346482282934, 0.030493843588358226, 0.08552276117061015, 0.0134759405222871, 0.01165423842970265, 0.001439173205203496, 0.0009791497685612703, 0.01921148306923092, -0.012980784005023773, 0.009648949886982753, 0.02194629993863345, -0.07325040551260437, -0.009003129552745773, -0.06322680734942236, -0.01676428461647487, -0.03427162841595433, -0.02772603504913266, -0.008164446740209544, -0.04948782602466135, -0.0194125693145488, -0.030045398913600994, -0.008266574673399493, -0.008491564244996459, -0.009119204587998189, 0.01665326374189951, 0.010492242537930489, -0.03145314497877898, 0.012318838150936139, -0.07178318297787145, -0.06051328042501061, 0.012933508208934512, 0.09070287991803622, -0.054790187288940376, -0.1286739369438074, -0.05567943716742814, -0.19299364268167954, -0.07632587220150143, -0.13143710189542313, 0.03906068126783465, 0.008866378202977098, -0.008408599890831323, -0.10790055818478594, -0.10885544899997042, 0.007996984114382776, 0.11965166391258679, -0.12854015631190252, 0.08964855021798478]),
+    Object.freeze([-0.17452301210558577, 0.22977656516888723, 0.05718455292357681, 0.09913724325522519, 0.09104817187805883, 0.049549239283540734, 0.04929681063236216, -0.03570425518594383, 0.040601596166251086, -0.014011995385687346, 0.014127439324696277, 0.08811196948196877, 0.0569929909753639, -0.25758869943013046, -0.03825242056028983, -0.1071526908123371, -0.09604093641488491, -0.10189805993739494, -0.08539392371828883, -0.04611761439195216, -0.04075664003730621, -0.020889637051050864, -0.11656163689396706, 0.07553800494189658, -0.015244697401834227, -0.20611488395684197, 0.03952162209580593, 0.026226182121346493, 0.0021747425333434483, -0.06446485237726361, 0.017251518888272543, -0.0347651539145723, -0.0784064528857344, 0.02984976945877151, 0.010074911051963986, 0.06443215813141524, -0.31577486323289927, -0.09975292062363818, -0.29474896592666955, -0.10185675410086713, 0.026395795996633647, 0.11017545236713716, -0.08248478212483608, 0.021734840111116333, -0.07364005191698594, 0.017805559480928018, 0.003718703307800782, -0.1609170934378869, -0.04408240186218443]),
+    Object.freeze([-0.032119460610274014, 0.06835277422905459, -0.03639214783972887, 0.05422389981758796, 0.03889089115632761, 0.017564803833485593, -0.0028332665367648787, -0.004604856191160476, -0.006141055513043133, -0.0009484191630188169, -0.003856865282248879, 0.015698529126528308, 0.022224894115302308, -0.1181060523163871, -0.03738805300977788, -0.047298149405220716, -0.02199911209997483, -0.031542223501482475, -0.03143351243141945, -0.0127563511209108, -0.02222410992729033, -0.01599109370240737, -0.03770021009764152, -0.03355210810104635, -0.0430340572206565, -0.05212755851169287, 0.01350560362151697, 0.020820854990309525, -0.0814648870585671, 0.062329665988677965, -0.06126677376701756, -0.05557302172378652, 0.03393870736265809, 0.12355894272438539, -0.047626024934557344, -0.06842355283875146, -0.08486347897386752, -0.11038432359272761, -0.06675988143563562, -0.06864158898138721, 0.02902721203491862, 0.010692218554297485, -0.0036689300270522493, -0.047077282523473714, -0.10904891428485873, 0.01766476511449648, 0.07704690310102032, -0.06959309478301645, 0.09348173898438193]),
+    Object.freeze([0.22032284292970353, -0.21067019435993153, 0.015638526612336136, -0.07365627546717278, -0.018374323933156855, -0.007110615407811495, 0.019112468361367946, -0.006677118136227262, -0.005388860276445746, 0.011808976420779544, 0.02358073373589493, 0.006984031622711344, -0.0052663201926400225, 0.09189862693589258, -0.059031539137943595, -0.02942515925519113, -0.01730569197130931, -0.018656785585735382, -0.00852962619869194, -0.020643138670545656, -0.010520612755915995, -0.019225191332215952, -0.02623298191530503, -0.02658443072916715, -0.029466890329172178, -0.027297325944669496, -0.017756473057112847, 0.026459466624859762, 0.03663721273409178, 0.04331029896751252, -0.043694977543918434, -0.033486865068948365, 0.04256899723345201, 0.011333307905577858, -0.06863545467862045, -0.003144227475139878, 0.08846090857639648, 0.04891949186679136, 0.12412988588561212, 0.2259624026689148, -0.05008893221666079, -0.03233207758654349, -0.021886544742526794, 0.10336848260375277, 0.12435371301250228, 0.09648273220406973, 0.005559360266031771, -0.04493378812300019, -0.12911736615189925]),
+    Object.freeze([-0.05391169826571611, 0.014344246153506901, 0.01914459756796337, 0.03385370361493428, -0.030161864813154166, -0.007258243189108705, -0.002473110096349117, 0.016360254688929547, 0.02474403417645951, -0.01343315347750571, -0.029098994183372473, -0.017340446967896113, -0.022489357643617754, 0.12848837059221216, 0.07929588635443413, 0.0797127870178237, 0.03684254704091431, 0.0547487229311231, 0.04262325232579955, 0.03859934944464497, 0.03592252883861884, 0.03572840292494891, 0.05284655985546022, 0.0652982639599065, 0.055898934745825773, 0.08217832317000039, -0.003260061039748771, -0.04720811188521128, 0.04574758384457864, -0.12111365429285957, 0.0684589693185306, 0.0749355144112075, -0.08510077648160841, -0.06189032613539263, 0.09270529310364217, -0.026213206131441756, -0.00809175690719354, -0.00025442055021142714, -0.026019903596816746, -0.0240705231930748, 0.014194842179954453, 0.005125136828230903, 0.016898126556589642, -0.04607303257101832, 0.06546616295336241, -0.08277309364446643, -0.10403249154334777, 0.08712085311015655, -0.04955281287510805]),
+    Object.freeze([-0.040270241511536256, -0.09538747276538345, 0.019866170550450386, -0.10673520773667186, 0.02612795530890406, -0.005575305089582034, -0.02764355491386232, 0.04820248206121211, -0.02256009651775574, 0.011041461630677887, 0.012921081586319999, 0.06644314297621257, 0.018042424901483965, 0.007294113406678497, -0.23213905645644042, -0.11071446019839298, 0.04890185924201867, 0.06466464168154877, -0.0081131992808174, -0.1184995177046458, -0.139122378537197, -0.08623286871828106, -0.18587427103444523, 0.0794296559989993, 0.0428757558205874, 0.04674532377804684, 0.0007185712740564767, -0.009635066138625765, 0.09241119722216133, 0.17256467657425606, -0.2629835740191121, 0.04514517868610598, -0.02047260461785244, -0.04676402639576113, -0.0033165343328520796, 0.09326734705208557, 0.08147358304326685, 0.05256749494636062, 0.18426975262847406, 0.13711117101977993, 0.011508206920060838, -0.010203618308820692, -0.03729690745901217, 0.03884561939349994, -0.00810267253709087, 0.036978320551278435, -0.0662342454100914, -0.2690891493621795, 0.09018740559353879]),
+  ]),
+  projectionBias16: Object.freeze([
+    -0.12945814612801324,
+    -0.09245268551089013,
+    -0.09933327716550203,
+    -0.21304367782766515,
+    -0.08331378037547849,
+    0.09826856811488272,
+    -0.10883954170022771,
+    0.10922977246318459,
+    0.4748936819053474,
+    -0.068911665677821,
+    -0.31376077063545665,
+    -0.15541754941427618,
+    -0.46089450181410346,
+    -0.4476343323082609,
+    -0.1881845459268108,
+    -0.11399118496759329
+]),
+});
+
 // ---- voice/edge_audio_pipeline.mjs ----
 class RawPcmBuffer {
   constructor(samples, sampleRateHz = 16000) {
@@ -926,9 +1103,763 @@ class EdgeFeatureExtractor {
     throw new Error('Abstract method extract() must be implemented');
   }
 }
+
+function clampVal(val, lo, hi) {
+  return val > hi ? hi : val < lo ? lo : val;
+}
+
+function linearPercentile(sortedArr, q) {
+  const n = sortedArr.length;
+  if (n === 0) return 0.0;
+  if (n === 1) return sortedArr[0];
+  const idx = q * (n - 1);
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  const frac = idx - lo;
+  return sortedArr[lo] * (1.0 - frac) + sortedArr[hi] * frac;
+}
+
+function buildWebDspTables() {
+  const cfg = EDGE_EXTRACTOR_WEIGHTS_V1.dspConfig;
+  const n = cfg.frameSize;
+  const nBins = (n >> 1) + 1;
+  const log2N = 9;
+  const melBands = cfg.melBands;
+  const mfccCount = cfg.mfccCount;
+  const targetSr = cfg.targetSampleRateHz;
+
+  const hamming = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    hamming[i] = 0.54 - 0.46 * Math.cos((2.0 * Math.PI * i) / (n - 1));
+  }
+
+  const bitRev = new Int32Array(n);
+  for (let i = 0; i < n; i++) {
+    let b = 0;
+    let x = i;
+    for (let s = 0; s < log2N; s++) {
+      b = (b << 1) | (x & 1);
+      x >>= 1;
+    }
+    bitRev[i] = b;
+  }
+
+  const twiddleCos = [];
+  const twiddleSin = [];
+  for (let s = 1; s <= log2N; s++) {
+    const m = 1 << s;
+    const half = m >> 1;
+    const wc = new Float64Array(half);
+    const ws = new Float64Array(half);
+    for (let j = 0; j < half; j++) {
+      const ang = (-2.0 * Math.PI * j) / m;
+      wc[j] = Math.cos(ang);
+      ws[j] = Math.sin(ang);
+    }
+    twiddleCos.push(wc);
+    twiddleSin.push(ws);
+  }
+
+  const freqs = new Float64Array(nBins);
+  for (let k = 0; k < nBins; k++) {
+    freqs[k] = k * (targetSr / n);
+  }
+
+  const melLow = 2595.0 * Math.log10(1.0 + cfg.fLowHz / 700.0);
+  const melHigh = 2595.0 * Math.log10(1.0 + cfg.fHighHz / 700.0);
+  const fc = new Float64Array(melBands + 2);
+  for (let p = 0; p < melBands + 2; p++) {
+    const melP = melLow + (p * (melHigh - melLow)) / (melBands + 1);
+    fc[p] = 700.0 * (Math.pow(10.0, melP / 2595.0) - 1.0);
+  }
+
+  const melFilterbank = [];
+  for (let m = 0; m < melBands; m++) {
+    const row = new Float64Array(nBins);
+    for (let k = 0; k < nBins; k++) {
+      const f = freqs[k];
+      const left = (f - fc[m]) / (fc[m + 1] - fc[m]);
+      const right = (fc[m + 2] - f) / (fc[m + 2] - fc[m + 1]);
+      row[k] = Math.max(0.0, Math.min(left, right));
+    }
+    melFilterbank.push(row);
+  }
+
+  const dctMatrix = [];
+  for (let c = 0; c < mfccCount; c++) {
+    const row = new Float64Array(melBands);
+    const scale = c === 0 ? Math.sqrt(1.0 / melBands) : Math.sqrt(2.0 / melBands);
+    for (let m = 0; m < melBands; m++) {
+      row[m] = scale * Math.cos((Math.PI * c * (m + 0.5)) / melBands);
+    }
+    dctMatrix.push(row);
+  }
+
+  const mask2000to6000 = new Uint8Array(nBins);
+  const mask80to1000 = new Uint8Array(nBins);
+  const mask3000to7600 = new Uint8Array(nBins);
+  const mask350to1100 = new Uint8Array(nBins);
+  let wheezeBinCount = 0;
+  for (let k = 0; k < nBins; k++) {
+    const f = freqs[k];
+    if (f >= 2000.0 && f <= 6000.0) mask2000to6000[k] = 1;
+    if (f >= 80.0 && f <= 1000.0) mask80to1000[k] = 1;
+    if (f >= 3000.0 && f <= 7600.0) mask3000to7600[k] = 1;
+    if (f >= 350.0 && f <= 1100.0) {
+      mask350to1100[k] = 1;
+      wheezeBinCount++;
+    }
+  }
+
+  return {
+    hamming,
+    bitRev,
+    twiddleCos,
+    twiddleSin,
+    freqs,
+    melFilterbank,
+    dctMatrix,
+    mask2000to6000,
+    mask80to1000,
+    mask3000to7600,
+    mask350to1100,
+    wheezeBinCount,
+  };
+}
+
+let cachedWebDspTables = null;
+function getWebDspTables() {
+  if (!cachedWebDspTables) {
+    cachedWebDspTables = buildWebDspTables();
+  }
+  return cachedWebDspTables;
+}
 class WebDspEdgeFeatureExtractor extends EdgeFeatureExtractor {
   get extractorVersion() {
-    return '0.2.0';
+    return EDGE_EXTRACTOR_WEIGHTS_V1.extractorVersion;
+  }
+
+  _resampleLinear16k(samples64, sampleRateHz) {
+    const targetSr = EDGE_EXTRACTOR_WEIGHTS_V1.dspConfig.targetSampleRateHz;
+    if (sampleRateHz === targetSr) {
+      return new Float64Array(samples64);
+    }
+    const nIn = samples64.length;
+    const mOut = Math.max(1, Math.round((nIn * targetSr) / sampleRateHz));
+    const out = new Float64Array(mOut);
+    if (mOut === 1) {
+      out[0] = samples64[0];
+      return out;
+    }
+    const step = (nIn - 1) / (mOut - 1);
+    for (let i = 0; i < mOut; i++) {
+      const pos = i * step;
+      const i0 = Math.floor(pos);
+      const i1 = Math.min(nIn - 1, i0 + 1);
+      const frac = pos - i0;
+      out[i] = samples64[i0] * (1.0 - frac) + samples64[i1] * frac;
+    }
+    return out;
+  }
+
+  _radix2PowerSpectrum(peSource, start, t) {
+    const n = EDGE_EXTRACTOR_WEIGHTS_V1.dspConfig.frameSize;
+    const nBins = (n >> 1) + 1;
+    const xr = new Float64Array(n);
+    const xi = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const srcIdx = t.bitRev[i];
+      xr[i] = peSource[start + srcIdx] * t.hamming[srcIdx];
+    }
+
+    for (let s = 0; s < t.twiddleCos.length; s++) {
+      const m = 1 << (s + 1);
+      const half = m >> 1;
+      const wr = t.twiddleCos[s];
+      const wi = t.twiddleSin[s];
+      for (let block = 0; block < n; block += m) {
+        for (let j = 0; j < half; j++) {
+          const idx1 = block + j;
+          const idx2 = idx1 + half;
+          const ur = xr[idx1];
+          const ui = xi[idx1];
+          const vr = xr[idx2];
+          const vi = xi[idx2];
+          const tr = wr[j] * vr - wi[j] * vi;
+          const ti = wr[j] * vi + wi[j] * vr;
+          xr[idx1] = ur + tr;
+          xi[idx1] = ui + ti;
+          xr[idx2] = ur - tr;
+          xi[idx2] = ui - ti;
+        }
+      }
+    }
+
+    const power = new Float64Array(nBins);
+    for (let k = 0; k < nBins; k++) {
+      power[k] = (xr[k] * xr[k] + xi[k] * xi[k]) / n;
+    }
+    return power;
+  }
+
+  extractRaw49(samples, sampleRateHz) {
+    const nIn = samples.length;
+    if (nIn === 0) {
+      throw new Error('NON_FINITE_PCM: Audio samples must be non-empty.');
+    }
+    if (sampleRateHz <= 0) {
+      throw new Error('INVALID_SAMPLE_RATE: sampleRateHz must be positive.');
+    }
+    const durationMs = Math.round((nIn / sampleRateHz) * 1000);
+    if (durationMs < 1000 || durationMs > 300000) {
+      throw new Error(`INVALID_DURATION: durationMs=${durationMs}`);
+    }
+
+    const x = new Float64Array(nIn);
+    let sumSq = 0.0;
+    let noiseSq = 0.0;
+    for (let i = 0; i < nIn; i++) {
+      const s = Number(samples[i]);
+      if (!Number.isFinite(s)) {
+        throw new Error(`NON_FINITE_PCM: Sample at ${i} is non-finite.`);
+      }
+      x[i] = s;
+      const sq = s * s;
+      sumSq += sq;
+      if (Math.abs(s) < 0.02) {
+        noiseSq += sq;
+      }
+    }
+    const rmsIn = Math.sqrt(sumSq / nIn);
+    if (rmsIn < 1e-4) {
+      throw new Error('SILENT_AUDIO: Input RMS below 1e-4.');
+    }
+    const noiseRms = Math.max(1e-5, Math.sqrt(noiseSq / nIn));
+    const snrDb = clampVal(20.0 * Math.log10(rmsIn / noiseRms), -30.0, 120.0);
+
+    const cfg = EDGE_EXTRACTOR_WEIGHTS_V1.dspConfig;
+    const t = getWebDspTables();
+    const targetSr = cfg.targetSampleRateHz;
+    const nFft = cfg.frameSize;
+    const hop = cfg.hopSize;
+    const maxFrames = cfg.maxFrames;
+    const preEmph = cfg.preEmphasis;
+    const melBands = cfg.melBands;
+    const mfccCount = cfg.mfccCount;
+    const nBins = (nFft >> 1) + 1;
+
+    let y = this._resampleLinear16k(x, sampleRateHz);
+    let yPe = new Float64Array(y.length);
+    yPe[0] = y[0];
+    for (let i = 1; i < y.length; i++) {
+      yPe[i] = y[i] - preEmph * y[i - 1];
+    }
+
+    if (y.length < nFft) {
+      const paddedY = new Float64Array(nFft);
+      const paddedYPe = new Float64Array(nFft);
+      paddedY.set(y);
+      paddedYPe.set(yPe);
+      y = paddedY;
+      yPe = paddedYPe;
+    }
+
+    const fTotal = 1 + Math.floor((y.length - nFft) / hop);
+    let starts;
+    if (fTotal <= maxFrames) {
+      starts = new Int32Array(fTotal);
+      for (let f = 0; f < fTotal; f++) starts[f] = f * hop;
+    } else {
+      starts = new Int32Array(maxFrames);
+      for (let k = 0; k < maxFrames; k++) {
+        starts[k] = Math.floor((k * (fTotal - 1)) / (maxFrames - 1)) * hop;
+      }
+    }
+
+    const fCount = starts.length;
+    const durS = y.length / targetSr;
+    const dt = durS / fCount;
+
+    const powerFrames = new Array(fCount);
+    const mfccFrames = new Array(fCount);
+    for (let f = 0; f < fCount; f++) {
+      const pRow = this._radix2PowerSpectrum(yPe, starts[f], t);
+      powerFrames[f] = pRow;
+      const logMel = new Float64Array(melBands);
+      for (let m = 0; m < melBands; m++) {
+        const fbRow = t.melFilterbank[m];
+        let acc = 0.0;
+        for (let k = 0; k < nBins; k++) {
+          acc += pRow[k] * fbRow[k];
+        }
+        logMel[m] = Math.log(Math.max(1e-10, acc));
+      }
+      const mfccRow = new Float64Array(mfccCount);
+      for (let c = 0; c < mfccCount; c++) {
+        const dctRow = t.dctMatrix[c];
+        let acc = 0.0;
+        for (let m = 0; m < melBands; m++) {
+          acc += logMel[m] * dctRow[m];
+        }
+        mfccRow[c] = acc;
+      }
+      mfccFrames[f] = mfccRow;
+    }
+
+    const frameRms = new Float64Array(fCount);
+    for (let f = 0; f < fCount; f++) {
+      const st = starts[f];
+      let sq = 0.0;
+      for (let n = 0; n < nFft; n++) {
+        const v = y[st + n];
+        sq += v * v;
+      }
+      frameRms[f] = Math.sqrt(sq / nFft);
+    }
+
+    const sortedRms = Float64Array.from(frameRms).sort();
+    const p75Rms = linearPercentile(sortedRms, 0.75);
+    const thetaE = Math.max(0.008, 0.20 * p75Rms);
+
+    const active = new Uint8Array(fCount);
+    const actIndices = [];
+    for (let f = 0; f < fCount; f++) {
+      if (frameRms[f] >= thetaE) {
+        active[f] = 1;
+        actIndices.push(f);
+      }
+    }
+    const actIdx =
+      actIndices.length >= 3 ? actIndices : Array.from({ length: fCount }, (_, f) => f);
+
+    const mfccMean = new Float64Array(mfccCount);
+    const mfccStd = new Float64Array(mfccCount);
+    for (let c = 0; c < mfccCount; c++) {
+      let sum = 0.0;
+      for (let i = 0; i < actIdx.length; i++) {
+        sum += mfccFrames[actIdx[i]][c];
+      }
+      const mean = sum / actIdx.length;
+      mfccMean[c] = mean;
+      let varSum = 0.0;
+      for (let i = 0; i < actIdx.length; i++) {
+        const d = mfccFrames[actIdx[i]][c] - mean;
+        varSum += d * d;
+      }
+      mfccStd[c] = Math.sqrt(varSum / actIdx.length);
+    }
+
+    // Autocorrelation F0, HNR, Jitter & Shimmer
+    const tauMin = Math.floor(targetSr / cfg.f0MaxHz); // 35
+    const tauMax = Math.floor(targetSr / cfg.f0MinHz); // 246
+    const nLags = tauMax - tauMin + 1;
+    const rBuf = new Float64Array(nLags);
+    const x0 = new Float64Array(nFft);
+
+    const f0Voiced = [];
+    const hnrVoiced = [];
+    const ampVoiced = [];
+
+    for (let f = 0; f < fCount; f++) {
+      const st = starts[f];
+      let frameMean = 0.0;
+      for (let n = 0; n < nFft; n++) frameMean += y[st + n];
+      frameMean /= nFft;
+      for (let n = 0; n < nFft; n++) x0[n] = y[st + n] - frameMean;
+
+      let jBest = 0;
+      let rPeak = -Infinity;
+      for (let j = 0; j < nLags; j++) {
+        const tau = tauMin + j;
+        const limit = nFft - tau;
+        let num = 0.0;
+        let aa = 0.0;
+        let bb = 0.0;
+        for (let n = 0; n < limit; n++) {
+          const a = x0[n];
+          const b = x0[n + tau];
+          num += a * b;
+          aa += a * a;
+          bb += b * b;
+        }
+        const rVal = num / (Math.sqrt(aa * bb) + 1e-12);
+        rBuf[j] = rVal;
+        if (rVal > rPeak) {
+          rPeak = rVal;
+          jBest = j;
+        }
+      }
+
+      if (rPeak >= cfg.voicingCorrThreshold && frameRms[f] >= 0.01) {
+        const tauBest = tauMin + jBest;
+        let tauRef;
+        if (tauBest > tauMin && tauBest < tauMax) {
+          const rM1 = rBuf[jBest - 1];
+          const rP1 = rBuf[jBest + 1];
+          const denom = 2.0 * (rM1 - 2.0 * rPeak + rP1);
+          const delta = Math.abs(denom) > 1e-9 ? clampVal((rM1 - rP1) / denom, -0.5, 0.5) : 0.0;
+          tauRef = tauBest + delta;
+        } else {
+          tauRef = tauBest;
+        }
+        const f0F = targetSr / tauRef;
+        const rC = clampVal(rPeak, 1e-4, 0.9999);
+        const hnrF = 10.0 * Math.log10(rC / (1.0 - rC));
+        f0Voiced.push(f0F);
+        hnrVoiced.push(hnrF);
+        ampVoiced.push(frameRms[f]);
+      }
+    }
+
+    const nVoiced = f0Voiced.length;
+    let pitchF0Hz;
+    let hnrDbMean;
+    let hnrDbStd;
+    let f0StdHz;
+    let f0IqrHz;
+    let jitterPercent;
+    let shimmerPercent;
+
+    if (nVoiced > 0) {
+      const f0Sorted = Float64Array.from(f0Voiced).sort();
+      pitchF0Hz = clampVal(linearPercentile(f0Sorted, 0.5), 40.0, 1000.0);
+
+      let hnrSum = 0.0;
+      for (let i = 0; i < nVoiced; i++) hnrSum += hnrVoiced[i];
+      hnrDbMean = hnrSum / nVoiced;
+
+      if (nVoiced >= 2) {
+        let hnrVar = 0.0;
+        let f0Sum = 0.0;
+        for (let i = 0; i < nVoiced; i++) {
+          const dh = hnrVoiced[i] - hnrDbMean;
+          hnrVar += dh * dh;
+          f0Sum += f0Voiced[i];
+        }
+        hnrDbStd = Math.sqrt(hnrVar / nVoiced);
+        const f0Mean = f0Sum / nVoiced;
+        let f0Var = 0.0;
+        for (let i = 0; i < nVoiced; i++) {
+          const df = f0Voiced[i] - f0Mean;
+          f0Var += df * df;
+        }
+        f0StdHz = Math.sqrt(f0Var / nVoiced);
+        f0IqrHz = linearPercentile(f0Sorted, 0.75) - linearPercentile(f0Sorted, 0.25);
+
+        let periodSum = 1.0 / f0Voiced[0];
+        let periodDiffSum = 0.0;
+        let prevPeriod = periodSum;
+        let ampSum = ampVoiced[0];
+        let ampDiffSum = 0.0;
+        for (let i = 1; i < nVoiced; i++) {
+          const p = 1.0 / f0Voiced[i];
+          periodSum += p;
+          periodDiffSum += Math.abs(p - prevPeriod);
+          prevPeriod = p;
+          ampSum += ampVoiced[i];
+          ampDiffSum += Math.abs(ampVoiced[i] - ampVoiced[i - 1]);
+        }
+        jitterPercent = clampVal(
+          (100.0 * (periodDiffSum / (nVoiced - 1))) / Math.max(1e-6, periodSum / nVoiced),
+          0.0,
+          100.0,
+        );
+        shimmerPercent = clampVal(
+          (100.0 * (ampDiffSum / (nVoiced - 1))) / Math.max(1e-6, ampSum / nVoiced),
+          0.0,
+          100.0,
+        );
+      } else {
+        hnrDbStd = 0.0;
+        f0StdHz = 0.0;
+        f0IqrHz = 0.0;
+        jitterPercent = 0.0;
+        shimmerPercent = 0.0;
+      }
+    } else {
+      pitchF0Hz = 150.0;
+      hnrDbMean = 0.0;
+      hnrDbStd = 0.0;
+      f0StdHz = 0.0;
+      f0IqrHz = 0.0;
+      jitterPercent = 0.0;
+      shimmerPercent = 0.0;
+    }
+
+    // 20 descriptors u[0..19]
+    const voicedRatio = nVoiced / fCount;
+    const firstAct = actIdx[0];
+    const lastAct = actIdx[actIdx.length - 1];
+    let pauseRatio = 0.0;
+    let pauseRatePerSec = 0.0;
+    if (lastAct > firstAct) {
+      const spanLen = lastAct - firstAct + 1;
+      let pauseCount = 0;
+      let pauseRuns = 0;
+      let inRun = false;
+      let runLen = 0;
+      let runStart = 0;
+      for (let idxP = 0; idxP < spanLen; idxP++) {
+        const isP = frameRms[firstAct + idxP] < thetaE;
+        if (isP) {
+          pauseCount++;
+          if (!inRun) {
+            inRun = true;
+            runStart = idxP;
+            runLen = 1;
+          } else {
+            runLen++;
+          }
+        } else if (inRun) {
+          if (runStart > 0 && runLen * dt >= 0.08) pauseRuns++;
+          inRun = false;
+          runLen = 0;
+        }
+      }
+      if (inRun && runStart > 0 && runStart + runLen < spanLen && runLen * dt >= 0.08) {
+        pauseRuns++;
+      }
+      pauseRatio = pauseCount / spanLen;
+      pauseRatePerSec = pauseRuns / Math.max(1.0, durS);
+    }
+
+    let burstSum = 0.0;
+    let burstCount = 0;
+    let burstLen = 0;
+    for (let f = 0; f < fCount; f++) {
+      if (active[f]) {
+        burstLen++;
+      } else if (burstLen > 0) {
+        burstSum += burstLen * dt;
+        burstCount++;
+        burstLen = 0;
+      }
+    }
+    if (burstLen > 0) {
+      burstSum += burstLen * dt;
+      burstCount++;
+    }
+    const meanBurstDurationSec = burstCount > 0 ? burstSum / burstCount : 0.0;
+
+    const eSpec = new Float64Array(fCount);
+    for (let f = 0; f < fCount; f++) {
+      const pRow = powerFrames[f];
+      let s = 0.0;
+      for (let k = 0; k < nBins; k++) s += pRow[k];
+      eSpec[f] = s + 1e-12;
+    }
+
+    let centroidSum = 0.0;
+    let rolloffSum = 0.0;
+    let tiltSum = 0.0;
+    let highTurbSum = 0.0;
+    let wheezeSum = 0.0;
+
+    for (let idx = 0; idx < actIdx.length; idx++) {
+      const f = actIdx[idx];
+      const pRow = powerFrames[f];
+      const eF = eSpec[f];
+      let weightedFreq = 0.0;
+      let cum = 0.0;
+      const threshold = 0.85 * eF;
+      let rolloffAssigned = false;
+      let rolloffFreq = t.freqs[nBins - 1];
+      let eHigh = 0.0;
+      let eLow = 0.0;
+      let eTurb = 0.0;
+      let wheezeSumF = 0.0;
+      let wheezeMaxF = 0.0;
+
+      for (let k = 0; k < nBins; k++) {
+        const pk = pRow[k];
+        weightedFreq += t.freqs[k] * pk;
+        cum += pk;
+        if (!rolloffAssigned && cum >= threshold) {
+          rolloffFreq = t.freqs[k];
+          rolloffAssigned = true;
+        }
+        if (t.mask2000to6000[k]) eHigh += pk;
+        if (t.mask80to1000[k]) eLow += pk;
+        if (t.mask3000to7600[k]) eTurb += pk;
+        if (t.mask350to1100[k]) {
+          wheezeSumF += pk;
+          if (pk > wheezeMaxF) wheezeMaxF = pk;
+        }
+      }
+
+      centroidSum += weightedFreq / eF / 1000.0;
+      rolloffSum += rolloffFreq / 1000.0;
+      tiltSum += Math.log10((eHigh + 1e-12) / (eLow + 1e-12));
+      highTurbSum += eTurb / eF;
+      const wheezeMeanF = t.wheezeBinCount > 0 ? wheezeSumF / t.wheezeBinCount : 0.0;
+      wheezeSum += wheezeMaxF / (wheezeMeanF + 1e-12);
+    }
+
+    const actLen = actIdx.length;
+    const spectralCentroidKhz = centroidSum / actLen;
+    const spectralRolloff85Khz = rolloffSum / actLen;
+    const spectralTilt = tiltSum / actLen;
+    const highBandTurbulenceRatio = highTurbSum / actLen;
+    const wheezeBandModulation = wheezeSum / actLen;
+
+    let spectralFluxMean = 0.0;
+    if (fCount >= 2) {
+      let fluxSum = 0.0;
+      let fluxCount = 0;
+      for (let idx = 0; idx < actLen; idx++) {
+        const f = actIdx[idx];
+        if (f >= 1) {
+          const pCurr = powerFrames[f];
+          const pPrev = powerFrames[f - 1];
+          const eCurr = eSpec[f];
+          const ePrev = eSpec[f - 1];
+          let diffSq = 0.0;
+          for (let k = 0; k < nBins; k++) {
+            const d = pCurr[k] / eCurr - pPrev[k] / ePrev;
+            diffSq += d * d;
+          }
+          fluxSum += Math.sqrt(diffSq);
+          fluxCount++;
+        }
+      }
+      if (fluxCount > 0) spectralFluxMean = fluxSum / fluxCount;
+    }
+
+    const zcrAct = new Float64Array(actLen);
+    let zcrSum = 0.0;
+    for (let i = 0; i < actLen; i++) {
+      const st = starts[actIdx[i]];
+      let zc = 0;
+      for (let n = 1; n < nFft; n++) {
+        const sPrev = y[st + n - 1];
+        const sCurr = y[st + n];
+        if ((sPrev >= 0.0 && sCurr < 0.0) || (sPrev < 0.0 && sCurr >= 0.0)) {
+          zc++;
+        }
+      }
+      const z = zc / (nFft - 1);
+      zcrAct[i] = z;
+      zcrSum += z;
+    }
+    const zcrMean = zcrSum / actLen;
+    let zcrStd = 0.0;
+    if (actLen >= 2) {
+      let zVar = 0.0;
+      for (let i = 0; i < actLen; i++) {
+        const d = zcrAct[i] - zcrMean;
+        zVar += d * d;
+      }
+      zcrStd = Math.sqrt(zVar / actLen);
+    }
+
+    const maxK = Math.floor(fCount / 2);
+    let energyMod3to8 = 0.0;
+    if (maxK >= 1) {
+      let meanFrameRms = 0.0;
+      for (let f = 0; f < fCount; f++) meanFrameRms += frameRms[f];
+      meanFrameRms /= fCount;
+      const eDetrend = new Float64Array(fCount);
+      for (let f = 0; f < fCount; f++) eDetrend[f] = frameRms[f] - meanFrameRms;
+
+      let totalEnv = 0.0;
+      let bandEnv = 0.0;
+      for (let k = 1; k <= maxK; k++) {
+        let re = 0.0;
+        let im = 0.0;
+        const baseAngle = (-2.0 * Math.PI * k) / fCount;
+        for (let f = 0; f < fCount; f++) {
+          const ang = baseAngle * f;
+          re += Math.cos(ang) * eDetrend[f];
+          im += Math.sin(ang) * eDetrend[f];
+        }
+        const pEnv = re * re + im * im;
+        totalEnv += pEnv;
+        const fMod = k / (fCount * dt);
+        if (fMod >= 3.0 && fMod <= 8.0) bandEnv += pEnv;
+      }
+      energyMod3to8 = bandEnv / (totalEnv + 1e-12);
+    }
+
+    const logE = new Float64Array(fCount);
+    let logESum = 0.0;
+    for (let f = 0; f < fCount; f++) {
+      const le = Math.log(Math.max(1e-6, frameRms[f]));
+      logE[f] = le;
+      logESum += le;
+    }
+    const logEnergyMean = logESum / fCount;
+    let logEVar = 0.0;
+    for (let f = 0; f < fCount; f++) {
+      const d = logE[f] - logEnergyMean;
+      logEVar += d * d;
+    }
+    const logEnergyStd = Math.sqrt(logEVar / fCount);
+
+    const out = new Float64Array(49);
+    for (let i = 0; i < 13; i++) {
+      out[i] = mfccMean[i];
+      out[13 + i] = mfccStd[i];
+    }
+    out[26] = pitchF0Hz;
+    out[27] = jitterPercent;
+    out[28] = shimmerPercent;
+    out[29] = voicedRatio;
+    out[30] = pauseRatio;
+    out[31] = pauseRatePerSec;
+    out[32] = meanBurstDurationSec;
+    out[33] = hnrDbMean;
+    out[34] = hnrDbStd;
+    out[35] = spectralCentroidKhz;
+    out[36] = spectralRolloff85Khz;
+    out[37] = spectralFluxMean;
+    out[38] = spectralTilt;
+    out[39] = highBandTurbulenceRatio;
+    out[40] = wheezeBandModulation;
+    out[41] = f0StdHz;
+    out[42] = f0IqrHz;
+    out[43] = zcrMean;
+    out[44] = zcrStd;
+    out[45] = energyMod3to8;
+    out[46] = logEnergyMean;
+    out[47] = logEnergyStd;
+    out[48] = snrDb;
+
+    for (let i = 0; i < 49; i++) {
+      if (!Number.isFinite(out[i])) {
+        throw new Error(`NON_FINITE_FEATURE: raw49[${i}] is not finite.`);
+      }
+    }
+    return out;
+  }
+
+  computeEmbedding32(raw49) {
+    const { scalerMean49, scalerStd49, domainIndices16, projectionWeights16x49, projectionBias16 } =
+      EDGE_EXTRACTOR_WEIGHTS_V1;
+    const z49 = new Float64Array(49);
+    for (let i = 0; i < 49; i++) {
+      const std = Math.max(scalerStd49[i], 1e-6);
+      const z = (raw49[i] - scalerMean49[i]) / std;
+      z49[i] = clampVal(z, -8.0, 8.0);
+    }
+
+    const emb = new Float64Array(32);
+    for (let j = 0; j < 16; j++) {
+      emb[j] = z49[domainIndices16[j]];
+    }
+    for (let r = 0; r < 16; r++) {
+      const row = projectionWeights16x49[r];
+      let acc = projectionBias16[r];
+      for (let c = 0; c < 49; c++) {
+        acc += row[c] * z49[c];
+      }
+      emb[16 + r] = Math.tanh(acc);
+    }
+    for (let i = 0; i < 32; i++) {
+      if (!Number.isFinite(emb[i])) {
+        throw new Error(`NON_FINITE_EMBEDDING: emb[${i}] is not finite.`);
+      }
+    }
+    return emb;
   }
 
   async extract({
@@ -939,87 +1870,61 @@ class WebDspEdgeFeatureExtractor extends EdgeFeatureExtractor {
     recordedAtUtc = new Date().toISOString(),
     clientTimezoneOffsetMinutes = -new Date().getTimezoneOffset(),
   }) {
-    const samples = buffer.readSamples();
-    const durationMs = buffer.durationMs;
-    if (durationMs < 1000 || durationMs > 300000) {
-      return Result.fail('INVALID_DURATION', 'audio.errorDuration');
-    }
-
-    let sumSq = 0;
-    let noiseSq = 0;
-    let zeroCrossings = 0;
-    for (let i = 0; i < samples.length; i++) {
-      const s = samples[i];
-      if (!Number.isFinite(s)) {
-        return Result.fail('NON_FINITE_PCM', 'audio.errorCorrupt');
+    try {
+      if (!buffer || buffer.sampleRateHz <= 0) {
+        return Result.fail('INVALID_SAMPLE_RATE', 'audio.errorCorrupt');
       }
-      sumSq += s * s;
-      if (i > 0 && ((samples[i - 1] >= 0 && s < 0) || (samples[i - 1] < 0 && s >= 0))) {
-        zeroCrossings++;
+      const samples = buffer.readSamples();
+      const durationMs = buffer.durationMs;
+      if (samples.length === 0 || durationMs < 1000 || durationMs > 300000) {
+        return Result.fail('INVALID_DURATION', 'audio.errorDuration');
       }
-      if (Math.abs(s) < 0.02) noiseSq += s * s;
-    }
 
-    const rms = Math.sqrt(sumSq / Math.max(1, samples.length));
-    if (rms < 1e-4) {
-      return Result.fail('SILENT_AUDIO', 'audio.errorSilence');
-    }
-    const noiseRms = Math.max(1e-5, Math.sqrt(noiseSq / Math.max(1, samples.length)));
-    const snrDb = Math.max(-30, Math.min(120, 20 * Math.log10(rms / noiseRms)));
-    const pitchF0Hz = Math.max(
-      40,
-      Math.min(1000, (zeroCrossings * buffer.sampleRateHz) / (2 * samples.length)),
-    );
+      let sumSq = 0.0;
+      for (let i = 0; i < samples.length; i++) {
+        const s = samples[i];
+        if (!Number.isFinite(s)) {
+          return Result.fail('NON_FINITE_PCM', 'audio.errorCorrupt');
+        }
+        sumSq += s * s;
+      }
+      const rms = Math.sqrt(sumSq / samples.length);
+      if (rms < 1e-4) {
+        return Result.fail('SILENT_AUDIO', 'audio.errorSilence');
+      }
 
-    const frameSize = 256;
-    const frameCount = Math.max(1, Math.floor(samples.length / frameSize));
-    const amps = [];
-    for (let f = 0; f < frameCount; f++) {
-      let acc = 0;
-      const start = f * frameSize;
-      const end = Math.min(samples.length, start + frameSize);
-      for (let i = start; i < end; i++) acc += Math.abs(samples[i]);
-      amps.push(acc / Math.max(1, end - start));
-    }
-    let diffSum = 0;
-    for (let i = 1; i < amps.length; i++) diffSum += Math.abs(amps[i] - amps[i - 1]);
-    const meanAmp = amps.reduce((a, b) => a + b, 0) / Math.max(1, amps.length);
-    const shimmerPercent = Math.max(
-      0,
-      Math.min(100, ((diffSum / Math.max(1, amps.length - 1)) / Math.max(1e-5, meanAmp)) * 100),
-    );
-    const jitterPercent = Math.max(0, Math.min(100, shimmerPercent * 0.28));
+      const raw49 = this.extractRaw49(samples, buffer.sampleRateHz);
+      const emb32 = this.computeEmbedding32(raw49);
 
-    const mfccMean = Array.from({ length: 13 }, (_, idx) =>
-      Number(((rms * 20 * Math.cos(idx * 0.45)) - idx * 0.7).toFixed(4)),
-    );
-    const mfccStd = Array.from({ length: 13 }, (_, idx) =>
-      Number((0.4 + idx * 0.05 + shimmerPercent * 0.01).toFixed(4)),
-    );
-
-    return Result.success(
-      Object.freeze({
-        schemaVersion: '1.0.0',
-        idempotencyKey,
-        pseudonymousSubjectId,
-        recordedAtUtc,
-        clientTimezoneOffsetMinutes,
-        platform,
-        extractorVersion: this.extractorVersion,
-        audioMetrics: Object.freeze({
-          durationMs,
-          sampleRateHz: buffer.sampleRateHz,
-          snrDb: Number(snrDb.toFixed(2)),
+      return Result.success(
+        Object.freeze({
+          schemaVersion: '1.0.0',
+          idempotencyKey,
+          pseudonymousSubjectId,
+          recordedAtUtc,
+          clientTimezoneOffsetMinutes,
+          platform,
+          extractorVersion: this.extractorVersion,
+          audioMetrics: Object.freeze({
+            durationMs,
+            sampleRateHz: buffer.sampleRateHz,
+            snrDb: raw49[48],
+          }),
+          features: Object.freeze({
+            mfccMean: Object.freeze(Array.from(raw49.subarray(0, 13))),
+            mfccStd: Object.freeze(Array.from(raw49.subarray(13, 26))),
+            pitchF0Hz: raw49[26],
+            jitterPercent: raw49[27],
+            shimmerPercent: raw49[28],
+            embedding: Object.freeze(Array.from(emb32)),
+          }),
         }),
-        features: Object.freeze({
-          mfccMean: Object.freeze(mfccMean),
-          mfccStd: Object.freeze(mfccStd),
-          pitchF0Hz: Number(pitchF0Hz.toFixed(2)),
-          jitterPercent: Number(jitterPercent.toFixed(3)),
-          shimmerPercent: Number(shimmerPercent.toFixed(3)),
-        }),
-      }),
-    );
+      );
+    } finally {
+      if (buffer && typeof buffer.wipe === 'function') {
+        buffer.wipe();
+      }
+    }
   }
 }
 class OfflineVoiceSyncRepository {
@@ -1921,10 +2826,36 @@ class HealthScreeningGateway {
     throw new Error('Abstract method screen() must be implemented');
   }
 }
+
+const FORBIDDEN_RAW_KEYS = new Set([
+  'rawAudio',
+  'wavBase64',
+  'wavBytes',
+  'pcmBytes',
+  'audioBytes',
+  'audioFile',
+]);
+
+function containsForbiddenRawKey(node) {
+  if (!node || typeof node !== 'object') return false;
+  if (Array.isArray(node)) {
+    return node.some((item) => containsForbiddenRawKey(item));
+  }
+  for (const [k, v] of Object.entries(node)) {
+    if (FORBIDDEN_RAW_KEYS.has(k)) return true;
+    if (containsForbiddenRawKey(v)) return true;
+  }
+  return false;
+}
 class LocalAndApiScreeningGateway extends HealthScreeningGateway {
   constructor(apiBaseUrl = 'http://127.0.0.1:8080') {
     super();
     this._apiBaseUrl = apiBaseUrl;
+    this._localStudyQueue = new Map();
+  }
+
+  get localStudyQueue() {
+    return Array.from(this._localStudyQueue.values());
   }
 
   async screen(payload, bearerToken) {
@@ -1952,24 +2883,137 @@ class LocalAndApiScreeningGateway extends HealthScreeningGateway {
 
     const snr = payload.audioMetrics?.snrDb ?? 20;
     const jitter = payload.features?.jitterPercent ?? 0.5;
+    const shimmer = payload.features?.shimmerPercent ?? 1.0;
     let signalCode = 'screening.normal_variation';
     if (snr < 8) {
       signalCode = 'screening.noisy_environment_recheck';
-    } else if (jitter > 2.5) {
+    } else if (jitter > 2.5 || shimmer > 6.0) {
       signalCode = 'screening.mild_vocal_fatigue_signal';
     }
     return Object.freeze({
       isMedicalDiagnosis: false,
       signalCode,
       confidence: 0.74,
-      analyzerVersions: { edge_fallback: '0.2.0' },
+      analyzerVersions: { edge_fallback: '0.4.0' },
     });
+  }
+
+  async submitStudyRecord(record, bearerToken) {
+    if (!record || record.researchOptIn !== true) {
+      return Object.freeze({
+        status: 'blockedByPolicy',
+        reasonCode: 'CONSENT_REQUIRED',
+        idempotencyKey: record?.idempotencyKey ?? null,
+        isMedicalDiagnosis: false,
+      });
+    }
+    if (record.dataMode === 'demo') {
+      return Object.freeze({
+        status: 'blockedByPolicy',
+        reasonCode: 'DEMO_DATA_EXCLUDED_FROM_STUDY',
+        idempotencyKey: record.idempotencyKey,
+        isMedicalDiagnosis: false,
+      });
+    }
+    if (record.qcStatus === 'blocked') {
+      return Object.freeze({
+        status: 'blockedByPolicy',
+        reasonCode: 'QC_BLOCKED_RECORD',
+        idempotencyKey: record.idempotencyKey,
+        isMedicalDiagnosis: false,
+      });
+    }
+    if (record.screeningSummary?.isMedicalDiagnosis !== false) {
+      return Object.freeze({
+        status: 'blockedByPolicy',
+        reasonCode: 'MEDICAL_DIAGNOSIS_FORBIDDEN',
+        idempotencyKey: record.idempotencyKey,
+        isMedicalDiagnosis: false,
+      });
+    }
+    if (containsForbiddenRawKey(record)) {
+      return Object.freeze({
+        status: 'blockedByPolicy',
+        reasonCode: 'RAW_AUDIO_FORBIDDEN',
+        idempotencyKey: record.idempotencyKey,
+        isMedicalDiagnosis: false,
+      });
+    }
+
+    if (typeof fetch === 'function') {
+      try {
+        const res = await fetch(`${this._apiBaseUrl}/v1/study/records`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${bearerToken}`,
+          },
+          body: JSON.stringify(record),
+        });
+        if (res.status === 201 || res.status === 200) {
+          const data = await res.json();
+          if (data.isMedicalDiagnosis !== false) {
+            throw new Error('Rule #4 violation: isMedicalDiagnosis must be false');
+          }
+          const deduplicated = res.status === 200 || data.deduplicated === true;
+          return Object.freeze({
+            status: deduplicated ? 'deduplicated' : 'saved',
+            deduplicated,
+            idempotencyKey: data.idempotencyKey ?? record.idempotencyKey,
+            isMedicalDiagnosis: false,
+          });
+        }
+        if (res.status === 400 || res.status === 403 || res.status === 422) {
+          let reasonCode = `POLICY_REJECTED_${res.status}`;
+          try {
+            const errData = await res.json();
+            if (errData?.error) reasonCode = errData.error;
+          } catch (_) {}
+          return Object.freeze({
+            status: 'blockedByPolicy',
+            reasonCode,
+            idempotencyKey: record.idempotencyKey,
+            isMedicalDiagnosis: false,
+          });
+        }
+      } catch (_) {
+        // Offline / failure isolation fallback (Rule #5)
+      }
+    }
+
+    this._localStudyQueue.set(record.idempotencyKey, Object.freeze({ ...record }));
+    return Object.freeze({
+      status: 'queuedStudyLocal',
+      idempotencyKey: record.idempotencyKey,
+      isMedicalDiagnosis: false,
+    });
+  }
+
+  async fetchStudySummary(bearerToken) {
+    if (typeof fetch === 'function') {
+      try {
+        const res = await fetch(`${this._apiBaseUrl}/v1/study/summary`, {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${bearerToken}`,
+          },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.isMedicalDiagnosis !== false) return null;
+          return Object.freeze(data);
+        }
+      } catch (_) {
+        // Non-blocking Rule #5 fallback
+      }
+    }
+    return null;
   }
 }
 
 // ---- screening/voice_insight_presenter.mjs ----
 /**
- * 3-Part Honest Voice Insight Presenter (REQ-AI-02, REQ-AI-03).
+ * 3-Part Honest Voice Insight Presenter (REQ-AI-02, REQ-AI-03, REQ-AI-04).
  * Produces plain-language Observation / Context / Next Action cards with explicit source tags
  * and strict isMedicalDiagnosis = false invariant.
  */
@@ -2001,12 +3045,17 @@ class VoiceInsightPresenter {
     }
 
     const latest = sessions[0];
+    const signalCode = latestAdvisory?.signalCode || 'screening.normal_variation';
     const hasDyspnea = (latest.selfReportTags || []).includes('dyspnea');
     const hasHoarseOrSore =
       (latest.selfReportTags || []).includes('hoarseness') ||
       (latest.selfReportTags || []).includes('sore_throat');
 
-    if (latest.qcStatus === 'recheck' || latest.qcStatus === 'blocked') {
+    if (
+      latest.qcStatus === 'recheck' ||
+      latest.qcStatus === 'blocked' ||
+      signalCode === 'screening.noisy_environment_recheck'
+    ) {
       cards.push(
         Object.freeze({
           id: 'insight-noisy',
@@ -2044,9 +3093,53 @@ class VoiceInsightPresenter {
             : 'Return tomorrow to unlock Dual-Waveform A/B Replay in Voice Journal.',
         }),
       );
+    } else if (signalCode === 'screening.respiratory_rhythm_signal') {
+      cards.push(
+        Object.freeze({
+          id: 'insight-verified-respiratory',
+          sourceTag: 'verified_analysis',
+          sourceKey: 'insight.sourceVerified',
+          isMedicalDiagnosis: false,
+          hasEmergencyFlag: false,
+          observation: isVi
+            ? 'Ghi nhận biến thiên nhịp ngắt hơi hoặc độ ổn định nhịp nói so với các bản thu gần đây của bạn.'
+            : 'Speaking-rhythm pause or respiratory resonance variation observed compared to your recent takes.',
+          context: isVi
+            ? `Tổng hợp từ ${sessions.length} bản ghi trên thiết bị biên. Chỉ là tín hiệu sàng lọc tham khảo, không phải chẩn đoán y khoa.`
+            : `Based on ${sessions.length} on-device sessions. Non-diagnostic advisory only, not a clinical diagnosis.`,
+          nextAction: isVi
+            ? 'Mở Nhật ký để nghe đối chiếu A/B và cân nhắc tham vấn bác sĩ nếu có triệu chứng hô hấp.'
+            : 'Open Voice Journal to compare via A/B Replay and consult a clinician if symptomatic.',
+        }),
+      );
+    } else if (
+      signalCode === 'screening.hoarseness_vocal_signal' ||
+      signalCode === 'screening.mild_vocal_fatigue_signal'
+    ) {
+      const isHoarse = signalCode === 'screening.hoarseness_vocal_signal';
+      cards.push(
+        Object.freeze({
+          id: isHoarse ? 'insight-verified-hoarseness' : 'insight-verified',
+          sourceTag: 'verified_analysis',
+          sourceKey: 'insight.sourceVerified',
+          isMedicalDiagnosis: false,
+          hasEmergencyFlag: false,
+          observation: isVi
+            ? isHoarse
+              ? 'Giọng hôm nay có dấu hiệu khàn hoặc thay đổi độ ráp phổ âm so với các bản ghi trước.'
+              : 'Giọng hôm nay có biến thiên nhỏ về độ ổn định so với các bản ghi trước của bạn.'
+            : isHoarse
+              ? 'Today’s voice shows mild vocal roughness / hoarseness pattern compared to recent takes.'
+              : 'Today’s voice shows a slight stability variation compared to your recent takes.',
+          context: isVi
+            ? `Tổng hợp từ ${sessions.length} bản ghi trên thiết bị biên. Mệt mỏi, nói nhiều hoặc khô cổ đều có thể làm thay đổi giọng — không phải chẩn đoán y khoa.`
+            : `Based on ${sessions.length} on-device sessions. Fatigue, heavy speaking, or dryness can shift voice metrics — not a medical diagnosis.`,
+          nextAction: isVi
+            ? 'Mở Nhật ký để nghe đối chiếu A/B hai bản thu của chính bạn và nghỉ giọng nếu thấy khô cổ.'
+            : 'Open Voice Journal to compare two takes via A/B Replay and rest your voice if needed.',
+        }),
+      );
     } else {
-      const signalCode = latestAdvisory?.signalCode || 'screening.normal_variation';
-      const isFatigue = signalCode === 'screening.mild_vocal_fatigue_signal';
       cards.push(
         Object.freeze({
           id: 'insight-verified',
@@ -2055,12 +3148,8 @@ class VoiceInsightPresenter {
           isMedicalDiagnosis: false,
           hasEmergencyFlag: false,
           observation: isVi
-            ? isFatigue
-              ? 'Giọng hôm nay có biến thiên nhỏ về độ ổn định so với các bản ghi trước của bạn.'
-              : 'Độ ổn định giọng hôm nay tương đồng với các bản ghi gần đây của bạn.'
-            : isFatigue
-              ? 'Today’s voice shows a slight stability variation compared to your recent takes.'
-              : 'Today’s voice stability appears consistent with your recent recordings.',
+            ? 'Độ ổn định giọng hôm nay tương đồng với các bản ghi gần đây của bạn.'
+            : 'Today’s voice stability appears consistent with your recent recordings.',
           context: isVi
             ? `Tổng hợp từ ${sessions.length} bản ghi trên thiết bị biên. Mệt mỏi, nói nhiều hoặc thiết bị đều có thể làm thay đổi giọng.`
             : `Based on ${sessions.length} on-device sessions. Fatigue, heavy speaking, or microphone distance can also shift voice metrics.`,
@@ -2751,7 +3840,16 @@ class DomixiPageViews {
     `;
   }
 
-  static renderInsightPage({ t, insightCards, latestPayload, latestAdvisory, techExpanded }) {
+  static renderInsightPage({
+    t,
+    insightCards,
+    latestPayload,
+    latestAdvisory,
+    techExpanded,
+    consent = null,
+    latestStudyResult = null,
+    studySummary = null,
+  }) {
     const cardsHtml = insightCards
       .map(
         (c) => `
@@ -2811,6 +3909,19 @@ class DomixiPageViews {
             <div style="font-weight:700;margin-bottom:8px;">
               ${latestAdvisory ? escHtml(t(latestAdvisory.signalCode)) : escHtml(t('studio.screeningPlaceholder'))}
             </div>
+            ${
+              latestAdvisory
+                ? `<div class="dmx-mini-muted" style="margin-bottom:8px;">Confidence: ${Math.round((latestAdvisory.confidence ?? 0) * 100)}% · isMedicalDiagnosis: false</div>`
+                : ''
+            }
+            ${
+              consent?.researchOptIn || latestStudyResult || studySummary
+                ? `<div class="dmx-mini-muted" style="margin-bottom:10px;color:var(--dmx-color-garden-sage);font-weight:600;">
+                    ${escHtml(latestStudyResult ? t(`study.${latestStudyResult.status}`) : t('study.optInActive'))}
+                    ${studySummary ? ` · ${escHtml(t('study.summaryCount'))}: ${Number(studySummary.totalRecords ?? 0)} (isMedicalDiagnosis: false)` : ''}
+                  </div>`
+                : ''
+            }
             <button type="button" id="${DOMIXI_UI_IDS.btnRunScreening}" class="${DOMIXI_CSS_CLASSES.btnSecondary}">
               ${escHtml(t('studio.runScreening'))}
             </button>
@@ -3008,6 +4119,8 @@ class DomixiWebApp {
     this.selectedBId = null;
     this.latestPayload = null;
     this.latestAdvisory = null;
+    this.latestStudyResult = null;
+    this.studySummary = null;
     this.bufferWiped = false;
     this.formState = { displayName: '', email: '', password: '' };
 
@@ -3162,6 +4275,8 @@ class DomixiWebApp {
       });
 
       const savedWav = this.consent.localReplay ? this.pendingTake.wavBytes : null;
+      const savedTags = [...this.selfReportTags];
+      const qcStatus = this.pendingTake.guard.status;
       await this.journalRepo.saveSession(
         this.appMode,
         {
@@ -3170,11 +4285,11 @@ class DomixiWebApp {
           recordedAtUtc: nowIso,
           localDate,
           taskId: this.taskId,
-          qcStatus: this.pendingTake.guard.status,
+          qcStatus,
           durationMs: this.pendingTake.guard.durationMs,
           snrDb: this.pendingTake.guard.snrDb,
           waveformPeaks: this.pendingTake.guard.waveformPeaks,
-          selfReportTags: [...this.selfReportTags],
+          selfReportTags: savedTags,
           payload: extRes.value,
           isDemo: this.appMode === 'demo',
         },
@@ -3182,6 +4297,39 @@ class DomixiWebApp {
       );
 
       this.latestAdvisory = await this.screeningGateway.screen(extRes.value, session.bearerToken);
+      if (this.consent.researchOptIn === true && this.appMode !== 'demo' && qcStatus !== 'blocked') {
+        try {
+          const studyRecord = {
+            schemaVersion: '1.0.0',
+            idempotencyKey,
+            pseudonymousSubjectId: session.pseudonymousSubjectId,
+            researchOptIn: true,
+            dataMode: 'personal',
+            taskId: this.taskId,
+            qcStatus,
+            selfReportTags: savedTags,
+            featurePayload: extRes.value,
+            screeningSummary: {
+              signalCode: this.latestAdvisory.signalCode,
+              confidence: this.latestAdvisory.confidence ?? 0.5,
+              analyzerVersions: this.latestAdvisory.analyzerVersions || {},
+              isMedicalDiagnosis: false,
+            },
+          };
+          this.latestStudyResult = await this.screeningGateway.submitStudyRecord(
+            studyRecord,
+            session.bearerToken,
+          );
+          const summary = await this.screeningGateway.fetchStudySummary(session.bearerToken);
+          if (summary) this.studySummary = summary;
+        } catch (_) {
+          this.latestStudyResult = Object.freeze({
+            status: 'queuedStudyLocal',
+            idempotencyKey,
+            isMedicalDiagnosis: false,
+          });
+        }
+      }
       this.pendingTake = null;
       this.selfReportTags = [];
       this.recorderFeedback = this.locale.t('recorder.savedToast');
@@ -3327,6 +4475,9 @@ class DomixiWebApp {
         latestPayload: this.latestPayload || sessions[0]?.payload || null,
         latestAdvisory: this.latestAdvisory,
         techExpanded: this.techExpanded,
+        consent: this.consent,
+        latestStudyResult: this.latestStudyResult,
+        studySummary: this.studySummary,
       });
     }
     if (this.activeRoute === 'profile') {
@@ -3376,7 +4527,7 @@ class DomixiWebApp {
       <main id="${DOMIXI_UI_IDS.screenStudio}" class="${DOMIXI_CSS_CLASSES.screenStudio} ${isIphone ? 'is-compact' : ''}">
         <aside id="${DOMIXI_UI_IDS.navSidebar}" class="${DOMIXI_CSS_CLASSES.navSidebar}" aria-label="Primary Navigation">
           <div class="dmx-nav-sidebar__brand">
-            <span id="${DOMIXI_UI_IDS.brandWordmark}" class="${DOMIXI_CSS_CLASSES.heroWordmark}" style="font-size:28px;">${t('brand.name')}</span>
+            <span id="${DOMIXI_UI_IDS.brandWordmark}" class="${DOMIXI_CSS_CLASSES.heroWordmark}" style="font-size:22px;letter-spacing:0.08em;">${t('brand.name')}</span>
             <span class="dmx-nav-sidebar__sub">VOICE GARDEN · v0.3</span>
           </div>
           <nav class="dmx-nav-sidebar__list">
@@ -3442,7 +4593,7 @@ class DomixiWebApp {
     return `
       <div id="${DOMIXI_UI_IDS.appRoot}" class="${DOMIXI_CSS_CLASSES.appShell}">
         <div class="dmx-preview-bar">
-          <span>DOMIXI Responsive Preview:</span>
+          <span>D.O.M.I.X.I Responsive Preview:</span>
           <button type="button" data-viewport="laptop" class="${this.viewportMode === 'laptop' ? 'is-active' : ''}">Laptop (1440px)</button>
           <button type="button" data-viewport="iphone" class="${this.viewportMode === 'iphone' ? 'is-active' : ''}">iPhone (393px)</button>
         </div>
@@ -3773,6 +4924,8 @@ class DomixiWebApp {
       this.pendingTake = null;
       this.latestPayload = null;
       this.latestAdvisory = null;
+      this.latestStudyResult = null;
+      this.studySummary = null;
       this.showHardDeleteModal = false;
       this.render();
     });

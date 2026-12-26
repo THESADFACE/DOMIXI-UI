@@ -157,13 +157,14 @@ html, body {
   gap: 12px;
 }
 .dmx-hero-panel__wordmark {
-  font-size: 39px;
+  font-size: 32px;
   font-weight: 700;
   color: var(--dmx-color-text-on-dark);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
   margin: 0;
 }
-.dmx-viewport-stage.is-iphone .dmx-hero-panel__wordmark { font-size: 26px; }
+.dmx-viewport-stage.is-iphone .dmx-hero-panel__wordmark { font-size: 20px; letter-spacing: 0.06em; }
 .dmx-hero-panel__tag {
   font-size: 10px;
   font-weight: 700;
@@ -422,7 +423,7 @@ html, body {
   gap: 10px;
 }
 .dmx-topbar__group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.dmx-topbar__mobile-brand { font-size: 22px; font-weight: 700; color: var(--dmx-color-brand-burgundy); }
+.dmx-topbar__mobile-brand { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; color: var(--dmx-color-brand-burgundy); }
 .dmx-mode-pill {
   padding: 5px 10px;
   border-radius: var(--dmx-radius-pill);

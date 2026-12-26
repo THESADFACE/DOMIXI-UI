@@ -44,6 +44,7 @@ class DomixiMainShellPage extends StatefulWidget {
     required this.audioGuardEvaluator,
     required this.syncRepository,
     required this.healthRiskGateway,
+    this.studyCollectionGateway,
     required this.treeStreakGame,
     required this.demoTreeStreakGame,
     required this.journalRepository,
@@ -63,6 +64,7 @@ class DomixiMainShellPage extends StatefulWidget {
   final AudioGuardEvaluator audioGuardEvaluator;
   final VoiceSyncRepository syncRepository;
   final HealthRiskGateway healthRiskGateway;
+  final StudyCollectionGateway? studyCollectionGateway;
   final TreeStreakGame treeStreakGame;
   final TreeStreakGame demoTreeStreakGame;
   final LocalVoiceJournalRepository journalRepository;
@@ -76,6 +78,8 @@ class DomixiMainShellPage extends StatefulWidget {
 class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
   VoiceFeaturePayload? _latestPayload;
   HealthScreeningAdvisory? _latestAdvisory;
+  StudyCollectionSubmissionResult? _latestStudyResult;
+  StudyCollectionSummary? _studySummary;
   AudioGuardReport? _pendingReport;
   VoiceFeaturePayload? _pendingPayload;
   Uint8List? _pendingWavBytes;
@@ -488,6 +492,7 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
 
     final savedWav =
         widget.privacyController.consent.localReplay ? _pendingWavBytes : null;
+    final savedTags = _selfReportTags.toList(growable: false);
 
     await widget.journalRepository.saveSession(
       modeKey,
@@ -501,7 +506,7 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
         durationMs: report.durationMs,
         snrDb: report.snrDb,
         waveformPeaks: report.waveformPeaks,
-        selfReportTags: _selfReportTags.toList(growable: false),
+        selfReportTags: savedTags,
         hasLocalAudio: savedWav != null,
         isDemo: widget.privacyController.mode == DomixiAppMode.demo,
         payload: payload,
@@ -514,10 +519,58 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
       bearerToken: session.bearerToken,
     );
 
+    StudyCollectionSubmissionResult? studyResult;
+    StudyCollectionSummary? studySummary = _studySummary;
+    final consent = widget.privacyController.consent;
+    final isDemo = widget.privacyController.mode == DomixiAppMode.demo;
+    if (consent.researchOptIn &&
+        !isDemo &&
+        report.status != AudioGuardStatus.blocked &&
+        widget.studyCollectionGateway != null) {
+      try {
+        final studyRecord = <String, Object?>{
+          'schemaVersion': '1.0.0',
+          'idempotencyKey': payload.idempotencyKey,
+          'pseudonymousSubjectId': payload.pseudonymousSubjectId,
+          'researchOptIn': true,
+          'dataMode': 'personal',
+          'taskId': _taskId,
+          'qcStatus': report.status.name,
+          'selfReportTags': savedTags,
+          'featurePayload': payload.toJson(),
+          'screeningSummary': <String, Object?>{
+            'signalCode': advisory.signalCode,
+            'confidence': advisory.confidence,
+            'analyzerVersions': advisory.analyzerVersions,
+            'isMedicalDiagnosis': false,
+          },
+        };
+        studyResult = await widget.studyCollectionGateway!.submitRecord(
+          studyRecordJson: studyRecord,
+          bearerToken: session.bearerToken,
+        );
+        final fetchedSummary = await widget.studyCollectionGateway!.fetchSummary(
+          bearerToken: session.bearerToken,
+        );
+        if (fetchedSummary != null) {
+          studySummary = fetchedSummary;
+        }
+      } catch (_) {
+        studyResult = StudyCollectionSubmissionResult(
+          status: StudyCollectionSubmissionStatus.skippedOfflineOrError,
+          idempotencyKey: payload.idempotencyKey,
+        );
+      }
+    }
+
     if (mounted) {
       setState(() {
         _latestPayload = payload;
         _latestAdvisory = advisory;
+        if (studyResult != null) {
+          _latestStudyResult = studyResult;
+        }
+        _studySummary = studySummary;
         _pendingReport = null;
         _pendingPayload = null;
         _pendingWavBytes = null;
@@ -643,11 +696,14 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
     if (!mounted) return;
     setState(() {
       _activeTreeGame.reset();
+      _treeNameCtrl.text = _activeTreeGame.treeName;
       _pendingReport = null;
       _pendingPayload = null;
       _pendingWavBytes = null;
       _latestPayload = null;
       _latestAdvisory = null;
+      _latestStudyResult = null;
+      _studySummary = null;
       _exportNotice = isVi
           ? 'Đã xóa sạch toàn bộ dữ liệu trong chế độ hiện tại.'
           : 'All data in the active mode has been permanently erased.';
@@ -687,25 +743,35 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
               bottomNavigationBar: isLaptop ? null : _buildBottomNav(isVi),
               body: SafeArea(
                 child: isLaptop
-                    ? Padding(
-                        padding: const EdgeInsets.all(DomixiTokens.spacingMd),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _buildSidebar(isVi),
-                            const SizedBox(width: DomixiTokens.spacingMd),
-                            Expanded(
-                              child: Column(
-                                children: [
-                                  _buildTopbar(isVi, isLaptop: true),
-                                  const SizedBox(height: DomixiTokens.spacingMd),
-                                  Expanded(
-                                    child: _buildActivePage(isVi, isLaptop: true),
+                    ? Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 1440),
+                          child: Padding(
+                            padding: const EdgeInsets.all(DomixiTokens.spacingMd),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _buildSidebar(isVi),
+                                const SizedBox(width: DomixiTokens.spacingMd),
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _buildTopbar(isVi, isLaptop: true),
+                                      const SizedBox(
+                                        height: DomixiTokens.spacingMd,
+                                      ),
+                                      Expanded(
+                                        child: _buildActivePage(
+                                          isVi,
+                                          isLaptop: true,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       )
                     : Column(
@@ -784,15 +850,21 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 6),
-            child: Text(
-              'domixi.',
-              key: ValueKey(DomixiUiIds.brandWordmark),
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-                color: DomixiTokens.textOnDark,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                widget.localeController.copy.brandName,
+                key: const ValueKey(DomixiUiIds.brandWordmark),
+                maxLines: 1,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.8,
+                  color: DomixiTokens.textOnDark,
+                ),
               ),
             ),
           ),
@@ -1012,21 +1084,31 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
             child: Row(
               children: [
                 if (!isLaptop) ...[
-                  const Text(
-                    'domixi.',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: DomixiTokens.brandBurgundy,
+                  Flexible(
+                    flex: 3,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        widget.localeController.copy.brandName,
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.8,
+                          color: DomixiTokens.brandBurgundy,
+                        ),
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 5),
                 ],
                 Flexible(
+                  flex: isLaptop ? 1 : 2,
                   child: Container(
                     key: const ValueKey(DomixiUiIds.badgeAppMode),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
+                      horizontal: 8,
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
@@ -1037,7 +1119,9 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                     ),
                     child: Text(
                       isDemo
-                          ? (isVi ? 'CHẾ ĐỘ DEMO' : 'DEMO MODE')
+                          ? (isLaptop
+                              ? (isVi ? 'CHẾ ĐỘ DEMO' : 'DEMO MODE')
+                              : 'DEMO')
                           : (isVi ? 'CÁ NHÂN' : 'PERSONAL'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1636,11 +1720,14 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
             ),
           ),
           const SizedBox(height: 14),
-          SizedBox(
-            height: 140,
-            child: CustomPaint(
-              painter: ConcentricVoiceRingsPainter(
-                pulseScale: _isMicRecording ? (1.0 + _liveInputLevel * 0.28) : 1.0,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: SizedBox(
+              height: 140,
+              child: CustomPaint(
+                painter: ConcentricVoiceRingsPainter(
+                  pulseScale: _isMicRecording ? (1.0 + _liveInputLevel * 0.28) : 1.0,
+                ),
               ),
             ),
           ),
@@ -1955,13 +2042,16 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                     color: DomixiTokens.bgCanvas,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: CustomPaint(
-                    painter: _WaveformBarPainter(
-                      peaks: guard.waveformPeaks,
-                      progress: isPlayingPreview ? _playbackProgress : 0.0,
-                      activeColor: DomixiTokens.brandBurgundy,
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: CustomPaint(
+                      painter: _WaveformBarPainter(
+                        peaks: guard.waveformPeaks,
+                        progress: isPlayingPreview ? _playbackProgress : 0.0,
+                        activeColor: DomixiTokens.brandBurgundy,
+                      ),
                     ),
-                    size: const Size(double.infinity, 48),
                   ),
                 )
               else
@@ -2070,6 +2160,19 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                 ),
               ),
               const SizedBox(height: 8),
+              if (!hasPending && !_isMicRecording)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    isVi
+                        ? 'Ghi âm bằng Micro, tải tệp .wav hoặc chọn Mẫu Demo để kích hoạt nút Lưu.'
+                        : 'Record via mic, upload a .wav, or pick a Demo sample to enable saving.',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: DomixiTokens.textMuted,
+                    ),
+                  ),
+                ),
               Row(
                 children: [
                   Expanded(
@@ -2344,13 +2447,18 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                           day,
                           style: TextStyle(
                             fontSize: 11,
+                            height: 1.15,
                             fontWeight: FontWeight.w700,
                             color: fg,
                           ),
                         ),
                         Text(
                           isRec ? '●' : (isGuarded ? '🛡' : '○'),
-                          style: TextStyle(fontSize: 10, color: fg),
+                          style: TextStyle(
+                            fontSize: 10,
+                            height: 1.15,
+                            color: fg,
+                          ),
                         ),
                       ],
                     ),
@@ -2598,6 +2706,7 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
   }) {
     Widget picker(String label, String value, ValueChanged<String?> onChanged) {
       return DropdownButtonFormField<String>(
+        key: ValueKey('ab_${label}_${value}_${comparable.length}'),
         initialValue: value,
         isExpanded: true,
         decoration: InputDecoration(
@@ -2781,6 +2890,7 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                       Container(
                         width: 24,
                         height: 24,
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: i <= reachedIdx
@@ -2791,6 +2901,13 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                             width: 2,
                           ),
                         ),
+                        child: i <= reachedIdx
+                            ? const Icon(
+                                Icons.check,
+                                size: 13,
+                                color: DomixiTokens.textOnDark,
+                              )
+                            : null,
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -3146,13 +3263,15 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                         color: DomixiTokens.textPrimary,
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        isVi
-                            ? 'Thông số âm học kỹ thuật (Thiết bị biên)'
-                            : 'Technical Acoustic Metrics (On-Device)',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                      Expanded(
+                        child: Text(
+                          isVi
+                              ? 'Thông số âm học kỹ thuật (Thiết bị biên)'
+                              : 'Technical Acoustic Metrics (On-Device)',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ],
@@ -3262,6 +3381,35 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                           color: DomixiTokens.textMuted,
                         ),
                       ),
+                    ],
+                    if (widget.privacyController.consent.researchOptIn ||
+                        _latestStudyResult != null ||
+                        _studySummary != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        _latestStudyResult != null
+                            ? widget.localeController.copy.messageForKey(
+                                'study.${_latestStudyResult!.status.name}',
+                              )
+                            : (isVi
+                                ? 'Opt-in Nghiên cứu: Đang bật (chỉ gửi vector biên ẩn danh, loại trừ Demo)'
+                                : 'Study Opt-In: Enabled (anonymized edge vectors only, Demo excluded)'),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: DomixiTokens.gardenSage,
+                        ),
+                      ),
+                      if (_studySummary != null)
+                        Text(
+                          isVi
+                              ? 'Tổng bản ghi nghiên cứu đã lưu: ${_studySummary!.totalRecords} (isMedicalDiagnosis: false)'
+                              : 'Stored study records summary: ${_studySummary!.totalRecords} (isMedicalDiagnosis: false)',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: DomixiTokens.textMuted,
+                          ),
+                        ),
                     ],
                     const SizedBox(height: 12),
                     OutlinedButton(
@@ -3502,22 +3650,68 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
+          if (isLaptop)
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey(DomixiUiIds.ctrlOfflineSim),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 10,
+                      ),
+                    ),
+                    onPressed: () =>
+                        setState(() => _isOfflineSim = !_isOfflineSim),
+                    child: Text(
+                      _isOfflineSim
+                          ? (isVi ? 'Đang mô phỏng Offline' : 'Offline Simulated')
+                          : (isVi ? 'Mô phỏng Offline' : 'Simulate Offline'),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey(DomixiUiIds.btnFlushSync),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 10,
+                      ),
+                    ),
+                    onPressed: () async {
+                      await widget.syncRepository.flushOfflineQueue();
+                      if (mounted) {
+                        setState(() => _isOfflineSim = false);
+                      }
+                    },
+                    child: Text(
+                      isVi ? 'Đồng bộ ngay' : 'Flush Sync',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                OutlinedButton(
                   key: const ValueKey(DomixiUiIds.ctrlOfflineSim),
-                  onPressed: () => setState(() => _isOfflineSim = !_isOfflineSim),
+                  onPressed: () =>
+                      setState(() => _isOfflineSim = !_isOfflineSim),
                   child: Text(
                     _isOfflineSim
                         ? (isVi ? 'Đang mô phỏng Offline' : 'Offline Simulated')
                         : (isVi ? 'Mô phỏng Offline' : 'Simulate Offline'),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: OutlinedButton(
+                const SizedBox(height: 8),
+                OutlinedButton(
                   key: const ValueKey(DomixiUiIds.btnFlushSync),
                   onPressed: () async {
                     await widget.syncRepository.flushOfflineQueue();
@@ -3527,9 +3721,8 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                   },
                   child: Text(isVi ? 'Đồng bộ ngay' : 'Flush Sync'),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
           const SizedBox(height: 10),
           Column(
             key: const ValueKey(DomixiUiIds.listSyncItems),
@@ -3609,8 +3802,17 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
               Expanded(
                 child: ElevatedButton(
                   key: const ValueKey(DomixiUiIds.btnExportData),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 12,
+                    ),
+                  ),
                   onPressed: () => unawaited(_exportData(isVi)),
-                  child: Text(isVi ? 'Xuất Nhật ký' : 'Export JSON'),
+                  child: Text(
+                    isVi ? 'Xuất Nhật ký' : 'Export JSON',
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
@@ -3621,9 +3823,16 @@ class _DomixiMainShellPageState extends State<DomixiMainShellPage> {
                     foregroundColor: const Color(0xFF8E1B1B),
                     backgroundColor: const Color(0xFFFBE9E7),
                     side: const BorderSide(color: Color(0xFFC62828)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 12,
+                    ),
                   ),
                   onPressed: () => unawaited(_confirmHardDelete(isVi)),
-                  child: Text(isVi ? 'Xóa tận gốc' : 'Hard Delete'),
+                  child: Text(
+                    isVi ? 'Xóa tận gốc' : 'Hard Delete',
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
             ],

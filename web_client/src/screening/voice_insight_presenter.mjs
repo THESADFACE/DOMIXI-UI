@@ -1,5 +1,5 @@
 /**
- * 3-Part Honest Voice Insight Presenter (REQ-AI-02, REQ-AI-03).
+ * 3-Part Honest Voice Insight Presenter (REQ-AI-02, REQ-AI-03, REQ-AI-04).
  * Produces plain-language Observation / Context / Next Action cards with explicit source tags
  * and strict isMedicalDiagnosis = false invariant.
  */
@@ -31,12 +31,17 @@ export class VoiceInsightPresenter {
     }
 
     const latest = sessions[0];
+    const signalCode = latestAdvisory?.signalCode || 'screening.normal_variation';
     const hasDyspnea = (latest.selfReportTags || []).includes('dyspnea');
     const hasHoarseOrSore =
       (latest.selfReportTags || []).includes('hoarseness') ||
       (latest.selfReportTags || []).includes('sore_throat');
 
-    if (latest.qcStatus === 'recheck' || latest.qcStatus === 'blocked') {
+    if (
+      latest.qcStatus === 'recheck' ||
+      latest.qcStatus === 'blocked' ||
+      signalCode === 'screening.noisy_environment_recheck'
+    ) {
       cards.push(
         Object.freeze({
           id: 'insight-noisy',
@@ -74,9 +79,53 @@ export class VoiceInsightPresenter {
             : 'Return tomorrow to unlock Dual-Waveform A/B Replay in Voice Journal.',
         }),
       );
+    } else if (signalCode === 'screening.respiratory_rhythm_signal') {
+      cards.push(
+        Object.freeze({
+          id: 'insight-verified-respiratory',
+          sourceTag: 'verified_analysis',
+          sourceKey: 'insight.sourceVerified',
+          isMedicalDiagnosis: false,
+          hasEmergencyFlag: false,
+          observation: isVi
+            ? 'Ghi nhận biến thiên nhịp ngắt hơi hoặc độ ổn định nhịp nói so với các bản thu gần đây của bạn.'
+            : 'Speaking-rhythm pause or respiratory resonance variation observed compared to your recent takes.',
+          context: isVi
+            ? `Tổng hợp từ ${sessions.length} bản ghi trên thiết bị biên. Chỉ là tín hiệu sàng lọc tham khảo, không phải chẩn đoán y khoa.`
+            : `Based on ${sessions.length} on-device sessions. Non-diagnostic advisory only, not a clinical diagnosis.`,
+          nextAction: isVi
+            ? 'Mở Nhật ký để nghe đối chiếu A/B và cân nhắc tham vấn bác sĩ nếu có triệu chứng hô hấp.'
+            : 'Open Voice Journal to compare via A/B Replay and consult a clinician if symptomatic.',
+        }),
+      );
+    } else if (
+      signalCode === 'screening.hoarseness_vocal_signal' ||
+      signalCode === 'screening.mild_vocal_fatigue_signal'
+    ) {
+      const isHoarse = signalCode === 'screening.hoarseness_vocal_signal';
+      cards.push(
+        Object.freeze({
+          id: isHoarse ? 'insight-verified-hoarseness' : 'insight-verified',
+          sourceTag: 'verified_analysis',
+          sourceKey: 'insight.sourceVerified',
+          isMedicalDiagnosis: false,
+          hasEmergencyFlag: false,
+          observation: isVi
+            ? isHoarse
+              ? 'Giọng hôm nay có dấu hiệu khàn hoặc thay đổi độ ráp phổ âm so với các bản ghi trước.'
+              : 'Giọng hôm nay có biến thiên nhỏ về độ ổn định so với các bản ghi trước của bạn.'
+            : isHoarse
+              ? 'Today’s voice shows mild vocal roughness / hoarseness pattern compared to recent takes.'
+              : 'Today’s voice shows a slight stability variation compared to your recent takes.',
+          context: isVi
+            ? `Tổng hợp từ ${sessions.length} bản ghi trên thiết bị biên. Mệt mỏi, nói nhiều hoặc khô cổ đều có thể làm thay đổi giọng — không phải chẩn đoán y khoa.`
+            : `Based on ${sessions.length} on-device sessions. Fatigue, heavy speaking, or dryness can shift voice metrics — not a medical diagnosis.`,
+          nextAction: isVi
+            ? 'Mở Nhật ký để nghe đối chiếu A/B hai bản thu của chính bạn và nghỉ giọng nếu thấy khô cổ.'
+            : 'Open Voice Journal to compare two takes via A/B Replay and rest your voice if needed.',
+        }),
+      );
     } else {
-      const signalCode = latestAdvisory?.signalCode || 'screening.normal_variation';
-      const isFatigue = signalCode === 'screening.mild_vocal_fatigue_signal';
       cards.push(
         Object.freeze({
           id: 'insight-verified',
@@ -85,12 +134,8 @@ export class VoiceInsightPresenter {
           isMedicalDiagnosis: false,
           hasEmergencyFlag: false,
           observation: isVi
-            ? isFatigue
-              ? 'Giọng hôm nay có biến thiên nhỏ về độ ổn định so với các bản ghi trước của bạn.'
-              : 'Độ ổn định giọng hôm nay tương đồng với các bản ghi gần đây của bạn.'
-            : isFatigue
-              ? 'Today’s voice shows a slight stability variation compared to your recent takes.'
-              : 'Today’s voice stability appears consistent with your recent recordings.',
+            ? 'Độ ổn định giọng hôm nay tương đồng với các bản ghi gần đây của bạn.'
+            : 'Today’s voice stability appears consistent with your recent recordings.',
           context: isVi
             ? `Tổng hợp từ ${sessions.length} bản ghi trên thiết bị biên. Mệt mỏi, nói nhiều hoặc thiết bị đều có thể làm thay đổi giọng.`
             : `Based on ${sessions.length} on-device sessions. Fatigue, heavy speaking, or microphone distance can also shift voice metrics.`,

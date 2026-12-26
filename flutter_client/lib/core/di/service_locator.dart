@@ -36,6 +36,7 @@ final class DomixiContainer {
     EdgeFeatureExtractor? featureExtractor,
     VoiceSyncRepository? syncRepository,
     HealthRiskGateway? healthRiskGateway,
+    StudyCollectionGateway? studyCollectionGateway,
     LocalAudioReplayStore? replayStore,
   }) {
     localeController = LocaleController(
@@ -58,6 +59,8 @@ final class DomixiContainer {
     this.syncRepository = syncRepository ?? OfflineQueueVoiceSyncRepository();
     this.healthRiskGateway = healthRiskGateway ??
         RestHealthRiskGateway(baseUrl: aiServiceBaseUrl);
+    this.studyCollectionGateway = studyCollectionGateway ??
+        RestStudyCollectionGateway(baseUrl: aiServiceBaseUrl);
     this.replayStore = replayStore ?? InMemoryLocalAudioReplayStore();
     journalRepository =
         LocalVoiceJournalRepository(replayStore: this.replayStore);
@@ -83,6 +86,7 @@ final class DomixiContainer {
   late final EdgeFeatureExtractor featureExtractor;
   late final VoiceSyncRepository syncRepository;
   late final HealthRiskGateway healthRiskGateway;
+  late final StudyCollectionGateway studyCollectionGateway;
   late final LocalAudioReplayStore replayStore;
   late final LocalVoiceJournalRepository journalRepository;
   late final AudioGuardEvaluator audioGuardEvaluator;

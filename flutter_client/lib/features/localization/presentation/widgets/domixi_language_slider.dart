@@ -36,9 +36,9 @@ class DomixiLanguageSlider extends StatelessWidget {
               }
             },
             child: Container(
-              width: 116,
-              height: 38,
-              padding: const EdgeInsets.all(DomixiTokens.spacingXs),
+              width: 96,
+              height: 34,
+              padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
                 color: DomixiTokens.bgSegmentedTrack,
                 borderRadius: BorderRadius.circular(DomixiTokens.radiusPill),
@@ -53,8 +53,8 @@ class DomixiLanguageSlider extends StatelessWidget {
                     alignment:
                         isEn ? Alignment.centerRight : Alignment.centerLeft,
                     child: Container(
-                      width: 52,
-                      height: 30,
+                      width: 44,
+                      height: 26,
                       decoration: BoxDecoration(
                         color: DomixiTokens.brandBurgundy,
                         borderRadius:
@@ -83,7 +83,7 @@ class DomixiLanguageSlider extends StatelessWidget {
                               child: Text(
                                 AppLanguage.vi.shortLabel,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: isEn
                                       ? DomixiTokens.textMuted
@@ -103,7 +103,7 @@ class DomixiLanguageSlider extends StatelessWidget {
                               child: Text(
                                 AppLanguage.en.shortLabel,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: isEn
                                       ? DomixiTokens.textOnDark

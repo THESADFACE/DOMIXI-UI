@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://domixi.app/schemas/study-collection-record.v1.json",
+  "title": "DOMIXI Opt-In Study Collection Record",
+  "description": "Hợp đồng dữ liệu cho bản ghi nghiên cứu opt-in ẩn danh (REQ-STUDY-01, Rule #4 & Rule #5). Chỉ lưu vector đặc trưng biên, nhãn tự báo cáo tùy chọn và tóm tắt sàng lọc phi chẩn đoán; nghiêm cấm chứa raw audio hoặc dữ liệu Demo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "idempotencyKey",
+    "pseudonymousSubjectId",
+    "researchOptIn",
+    "dataMode",
+    "taskId",
+    "qcStatus",
+    "selfReportTags",
+    "featurePayload",
+    "screeningSummary"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Phiên bản contract SemVer."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUID v4 chống ghi trùng khi offline queue retry; phải khớp với featurePayload.idempotencyKey."
+    },
+    "pseudonymousSubjectId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "Mã định danh ẩn danh của chủ thể tham gia nghiên cứu; phải khớp với featurePayload.pseudonymousSubjectId và JWT subject."
+    },
+    "researchOptIn": {
+      "type": "boolean",
+      "description": "Cờ đồng ý tham gia nghiên cứu tường minh; backend bắt buộc kiểm tra == true trước khi lưu."
+    },
+    "dataMode": {
+      "type": "string",
+      "enum": ["personal", "study_pilot", "demo"],
+      "description": "Chế độ dữ liệu của ứng dụng; backend từ chối 'demo' với HTTP 400."
+    },
+    "taskId": {
+      "type": "string",
+      "enum": ["daily_quest_v1", "voice_postcard_v1"],
+      "description": "Tách biệt bài đọc cố định (daily_quest_v1) và lời nhắn tự do (voice_postcard_v1)."
+    },
+    "qcStatus": {
+      "type": "string",
+      "enum": ["ready", "recheck", "blocked"],
+      "description": "Kết quả kiểm tra chất lượng Audio Guard trên biên; 'blocked' bị từ chối lưu nghiên cứu."
+    },
+    "selfReportTags": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "enum": ["hoarseness", "sore_throat", "fatigue", "dyspnea"]
+      },
+      "description": "Thẻ tự báo cáo triệu chứng tùy chọn (không phải nhãn chẩn đoán bệnh)."
+    },
+    "featurePayload": {
+      "$ref": "https://domixi.app/schemas/voice-feature-payload.v1.json"
+    },
+    "screeningSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signalCode", "confidence", "analyzerVersions", "isMedicalDiagnosis"],
+      "properties": {
+        "signalCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "analyzerVersions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          }
+        },
+        "isMedicalDiagnosis": {
+          "type": "boolean",
+          "const": false,
+          "description": "Khóa cứng false theo Rule #4."
+        }
+      }
+    }
+  }
+}

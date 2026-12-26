@@ -4,6 +4,14 @@ Tất cả các thay đổi quan trọng của dự án **DOMIXI** đều đư�
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+### Added
+- **Đồng nhất Đặc trưng Biên `OPC_3` (`v0.4.0`, `R2`)**: Triển khai thuật toán DSP gốc từ nguyên lý (Resample `16 kHz`, Pre-emphasis, Radix-2 Cooley-Tukey FFT `512`, 26-band HTK Mel, 13 MFCC, Autocorrelation F0/HNR/Jitter/Shimmer, 20 acoustic/rhythm descriptors và 32-dim `embedding`) đồng nhất tuyệt đối giữa Python (`EdgeVoiceExtractor`), Flutter (`DspEdgeFeatureExtractor` + `EdgeExtractorWeightsV1`), và Web (`WebDspEdgeFeatureExtractor` + `EDGE_EXTRACTOR_WEIGHTS_V1`) với sai số chéo nền tảng `abs_diff <= 1e-4`.
+- **Mô hình Sàng lọc Hô hấp & Khàn giọng `OPC_3` (`R1`, `R3`)**: Bổ sung bộ thu thập/tạo corpus offline `OPC_3`, huấn luyện và đánh giá tái lập bộ dự đoán `respiratory_predictor_v1.json` (`eval_report_v1.json`) với bộ phân tích `RespiratoryScreeningAnalyzer` (`respiratory_screening_v1`) và chuẩn ưu tiên tín hiệu trên `ScreeningApiController`.
+- **Tích hợp Nghiên cứu Opt-In & Bảo mật (`R4`)**: Thêm schema `docs/contracts/study_collection_record.schema.json`, kho lưu trữ SQLite an toàn luồng `StudyCollectionRepository` và endpoint `POST /v1/study/records` + `GET /v1/study/summary`; tích hợp `StudyCollectionGateway` / `RestStudyCollectionGateway` (Flutter) và `submitStudyRecord` / `fetchStudySummary` (Web) chỉ gửi bản ghi ẩn danh khi `researchOptIn == true && mode != demo && qcStatus != blocked`, với cô lập lỗi non-blocking (Rule #5).
+- **Cập nhật Thẻ Insight 3 Phần & Song ngữ (`R4`)**: Ánh xạ đầy đủ `screening.noisy_environment_recheck`, `screening.respiratory_rhythm_signal`, `screening.hoarseness_vocal_signal`, `screening.mild_vocal_fatigue_signal` trên cả Dart và JS với cam kết `isMedicalDiagnosis: false`.
+- **Tài liệu & Đề xuất**: Bổ sung `docs/ai/OPC3_IMPLEMENTATION_AND_EVALUATION_PLAN.md`, `docs/proposals/PROP-20261226-03_opc3-voice-ai-and-study-collection.md`, và `docs/updates/2026-12-26_v0.4.0_opc3-voice-ai-and-study-collection.md` (Rule #2).
+
 ## [0.3.0] - 2026-12-26
 ### Added
 - Hoàn thiện thiết kế **6 trang đầy đủ cho cả Laptop (1440×900) và iPhone (393×852)** trên Figma (`Wf9Zmonwx8mpoWtntDRBT2`) cùng 8 component tái sử dụng mới (Sidebar, Bottom Tab Bar 5 mục, Topbar, Audio Guard Card, Waveform Player, Botanical Tree Guard, 3-Part Insight Card, Privacy Row) và trang lưu trữ `99 · Archive (v0.2.0)`.

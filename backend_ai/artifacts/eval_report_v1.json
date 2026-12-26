@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.0.0",
+  "experimentId": "opc3_respiratory_mlp_v1",
+  "modelVersion": "0.4.0",
+  "edgeExtractorVersion": "0.4.0",
+  "seed": 20261226,
+  "provenanceSummary": {
+    "primaryProvenance": "benchmark_synthetic_pilot",
+    "allProvenances": [
+      "benchmark_synthetic_pilot"
+    ],
+    "taskIds": [
+      "daily_quest_v1"
+    ],
+    "totalCleanSamples": 288,
+    "totalQcCalibrationSamples": 12
+  },
+  "splits": {
+    "train": {
+      "samples": 180,
+      "speakers": 30
+    },
+    "validation": {
+      "samples": 54,
+      "speakers": 9
+    },
+    "test": {
+      "samples": 54,
+      "speakers": 9
+    },
+    "qcCalibration": {
+      "samples": 12,
+      "excludedFromClassifier": true
+    },
+    "leakageCheck": {
+      "trainSpeakers": 30,
+      "validationSpeakers": 9,
+      "testSpeakers": 9,
+      "speakerOverlapCount": 0,
+      "passed": true
+    }
+  },
+  "training": {
+    "bestEpoch": 354,
+    "bestValidationLossBeforeTemp": 0.0015319217121444637,
+    "fittedTemperature": 0.14680268723575923
+  },
+  "calibration": {
+    "method": "temperature_scaling",
+    "temperature": 0.14680268723575923,
+    "fittedOnSplit": "validation"
+  },
+  "validationMetrics": {
+    "accuracy": 1.0,
+    "macroF1": 1.0,
+    "weightedF1": 1.0,
+    "macroOvrRocAuc": 1.0,
+    "perClass": {
+      "healthy_control": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18,
+        "ovrRocAuc": 1.0
+      },
+      "hoarseness_laryngitis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18,
+        "ovrRocAuc": 1.0
+      },
+      "asthma_respiratory_rhythm": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18,
+        "ovrRocAuc": 1.0
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "healthy_control",
+        "hoarseness_laryngitis",
+        "asthma_respiratory_rhythm"
+      ],
+      "matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ]
+    }
+  },
+  "testMetrics": {
+    "accuracy": 1.0,
+    "macroF1": 1.0,
+    "weightedF1": 1.0,
+    "macroOvrRocAuc": 1.0,
+    "perClass": {
+      "healthy_control": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18,
+        "ovrRocAuc": 1.0
+      },
+      "hoarseness_laryngitis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18,
+        "ovrRocAuc": 1.0
+      },
+      "asthma_respiratory_rhythm": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18,
+        "ovrRocAuc": 1.0
+      }
+    },
+    "confusionMatrix": {
+      "labels": [
+        "healthy_control",
+        "hoarseness_laryngitis",
+        "asthma_respiratory_rhythm"
+      ],
+      "matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ]
+    }
+  },
+  "baselineComparison": {
+    "baselineModel": "multinomial_logistic_62x3",
+    "validation": {
+      "accuracy": 1.0,
+      "macroF1": 1.0,
+      "weightedF1": 1.0,
+      "macroOvrRocAuc": 1.0,
+      "perClass": {
+        "healthy_control": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18,
+          "ovrRocAuc": 1.0
+        },
+        "hoarseness_laryngitis": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18,
+          "ovrRocAuc": 1.0
+        },
+        "asthma_respiratory_rhythm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18,
+          "ovrRocAuc": 1.0
+        }
+      },
+      "confusionMatrix": {
+        "labels": [
+          "healthy_control",
+          "hoarseness_laryngitis",
+          "asthma_respiratory_rhythm"
+        ],
+        "matrix": [
+          [
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            18
+          ]
+        ]
+      }
+    },
+    "test": {
+      "accuracy": 1.0,
+      "macroF1": 1.0,
+      "weightedF1": 1.0,
+      "macroOvrRocAuc": 1.0,
+      "perClass": {
+        "healthy_control": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18,
+          "ovrRocAuc": 1.0
+        },
+        "hoarseness_laryngitis": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18,
+          "ovrRocAuc": 1.0
+        },
+        "asthma_respiratory_rhythm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18,
+          "ovrRocAuc": 1.0
+        }
+      },
+      "confusionMatrix": {
+        "labels": [
+          "healthy_control",
+          "hoarseness_laryngitis",
+          "asthma_respiratory_rhythm"
+        ],
+        "matrix": [
+          [
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            18
+          ]
+        ]
+      }
+    },
+    "mlpMinusBaselineTestAccuracy": 0.0,
+    "mlpMinusBaselineTestMacroF1": 0.0
+  },
+  "qcGateMetrics": {
+    "noisySamplesTested": 12,
+    "blockedOrRecheckCount": 12,
+    "qcPassRateOnClean": 1.0
+  },
+  "reproducibility": {
+    "verified": true,
+    "maxWeightDiff": 0.0,
+    "maxMetricDiff": 0.0
+  },
+  "isMedicalDiagnosis": false
+}

@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import math
+import re
 from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+SEMVER_PATTERN = r"^[0-9]+\.[0-9]+\.[0-9]+$"
+_SEMVER_RE = re.compile(SEMVER_PATTERN)
+SUBJECT_ID_PATTERN = r"^[a-zA-Z0-9_-]+$"
 
 
 def _ensure_finite(value: float) -> float:
@@ -99,3 +104,70 @@ class HealthScreeningResponse(BaseModel):
     advisoryEn: str
     analyzerVersions: dict[str, str]
     signals: list[AnalyzerSignal]
+
+
+StudySelfReportTag = Literal["hoarseness", "sore_throat", "fatigue", "dyspnea"]
+
+
+class StudyScreeningSummary(BaseModel):
+    """Non-diagnostic screening summary embedded inside StudyCollectionRecord."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    signalCode: str = Field(min_length=1, max_length=128)
+    confidence: float = Field(ge=0.0, le=1.0)
+    analyzerVersions: dict[str, str]
+    isMedicalDiagnosis: Literal[False] = False
+
+    @field_validator("confidence")
+    @classmethod
+    def _finite_confidence(cls, v: float) -> float:
+        return _ensure_finite(v)
+
+    @field_validator("analyzerVersions")
+    @classmethod
+    def _validate_versions(cls, values: dict[str, str]) -> dict[str, str]:
+        for key, version in values.items():
+            if not key:
+                raise ValueError("Analyzer ID in analyzerVersions must be non-empty.")
+            if not _SEMVER_RE.match(version):
+                raise ValueError(f"Analyzer version '{version}' must be SemVer X.Y.Z.")
+        return values
+
+
+class StudyCollectionRecord(BaseModel):
+    """Strict mirror of `docs/contracts/study_collection_record.schema.json` (v1.0.0)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    schemaVersion: Literal["1.0.0"]
+    idempotencyKey: UUID
+    pseudonymousSubjectId: str = Field(min_length=16, max_length=128, pattern=SUBJECT_ID_PATTERN)
+    researchOptIn: bool
+    dataMode: Literal["personal", "study_pilot", "demo"]
+    taskId: Literal["daily_quest_v1", "voice_postcard_v1"]
+    qcStatus: Literal["ready", "recheck", "blocked"]
+    selfReportTags: list[StudySelfReportTag] = Field(max_length=4)
+    featurePayload: VoiceFeaturePayload
+    screeningSummary: StudyScreeningSummary
+
+    @field_validator("selfReportTags")
+    @classmethod
+    def _unique_tags(cls, tags: list[StudySelfReportTag]) -> list[StudySelfReportTag]:
+        if len(set(tags)) != len(tags):
+            raise ValueError("selfReportTags must not contain duplicate items.")
+        return tags
+
+
+class StudyCollectionSummaryResponse(BaseModel):
+    """Anonymized aggregate study collection summary (zero PII or raw vectors)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    schemaVersion: Literal["1.0.0"] = "1.0.0"
+    totalRecords: int = Field(ge=0)
+    byTask: dict[str, int]
+    byQcStatus: dict[str, int]
+    bySignalCode: dict[str, int]
+    bySelfReportTag: dict[str, int]
+    isMedicalDiagnosis: Literal[False] = False

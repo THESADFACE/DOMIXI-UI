@@ -13,14 +13,14 @@ export class TranslationStrategy {
 export class VietnameseTranslationStrategy extends TranslationStrategy {
   constructor() {
     super('vi', {
-      'brand.name': 'domixi.',
+      'brand.name': 'D.O.M.I.X.I',
       'lang.vi': 'VI',
       'lang.en': 'EN',
       'lang.ariaLabel': 'Chuyển đổi ngôn ngữ Tiếng Việt / Tiếng Anh',
       'hero.sanctuaryTag': 'KHÔNG GIAN CÁ NHÂN',
       'hero.headline': 'Một góc nhỏ\nđể lắng nghe mình.',
       'hero.subtitle': 'Ghi lại giọng nói. Hiểu mình hơn mỗi ngày.',
-      'auth.eyebrow': '•  TÀI KHOẢN DOMIXI',
+      'auth.eyebrow': '•  TÀI KHOẢN D.O.M.I.X.I',
       'auth.titleSignIn': 'Chào mừng trở lại',
       'auth.titleSignUp': 'Bắt đầu hành trình',
       'auth.subtitleSignIn': 'Đăng nhập để mở nhật ký giọng nói của bạn.',
@@ -118,7 +118,7 @@ export class VietnameseTranslationStrategy extends TranslationStrategy {
       'symptom.soreThroat': 'Đau / rát họng',
       'symptom.fatigue': 'Mệt giọng',
       'symptom.dyspnea': 'Khó thở / Khò khè',
-      'safety.emergencyDyspnea': 'CẢNH BÁO AN TOÀN Y TẾ: Bạn vừa ghi nhận triệu chứng khó thở/khò khè. Nếu khó thở nghiêm trọng hoặc không thể nói trọn câu, hãy DỪNG ứng dụng và tìm hỗ trợ y tế khẩn cấp ngay lập tức. DOMIXI không đánh giá mức độ nguy hiểm hay chẩn đoán bệnh.',
+      'safety.emergencyDyspnea': 'CẢNH BÁO AN TOÀN Y TẾ: Bạn vừa ghi nhận triệu chứng khó thở/khò khè. Nếu khó thở nghiêm trọng hoặc không thể nói trọn câu, hãy DỪNG ứng dụng và tìm hỗ trợ y tế khẩn cấp ngay lập tức. D.O.M.I.X.I không đánh giá mức độ nguy hiểm hay chẩn đoán bệnh.',
 
       'journal.title': 'Nhật ký Giọng nói & Nghe đối chiếu A/B',
       'journal.subtitle': 'Chỉ cho phép đối chiếu A/B giữa hai bản thu cùng nhiệm vụ. Ngày trống hiển thị trung thực.',
@@ -220,7 +220,15 @@ export class VietnameseTranslationStrategy extends TranslationStrategy {
       'studio.syncStatusQueued': 'Đang chờ mạng',
       'screening.normal_variation': 'Biến thiên giọng bình thường',
       'screening.mild_vocal_fatigue_signal': 'Ghi nhận dấu hiệu mỏi giọng nhẹ (tham khảo)',
+      'screening.hoarseness_vocal_signal': 'Phát hiện dấu hiệu khàn giọng / độ ráp phổ âm (tham khảo)',
+      'screening.respiratory_rhythm_signal': 'Ghi nhận biến thiên nhịp ngắt hơi / cộng hưởng hô hấp (tham khảo)',
       'screening.noisy_environment_recheck': 'Môi trường nhiễu — nên thu lại ở nơi yên tĩnh',
+      'study.optInActive': 'Opt-in Nghiên cứu: Đang bật (chỉ gửi vector biên ẩn danh, loại trừ Demo)',
+      'study.saved': 'Đã đóng góp bản ghi nghiên cứu ẩn danh (opt-in)',
+      'study.deduplicated': 'Bản ghi nghiên cứu đã được đồng bộ trước đó (chống trùng lặp)',
+      'study.queuedStudyLocal': 'Nghiên cứu ngoại tuyến — đã xếp hàng cục bộ, nhật ký & cây vẫn được lưu',
+      'study.blockedByPolicy': 'Không gửi nghiên cứu theo chính sách bảo mật (Demo / Chặn QC / Chưa Opt-in)',
+      'study.summaryCount': 'Tổng bản ghi nghiên cứu đã lưu',
     });
   }
 }
@@ -228,14 +236,14 @@ export class VietnameseTranslationStrategy extends TranslationStrategy {
 export class EnglishTranslationStrategy extends TranslationStrategy {
   constructor() {
     super('en', {
-      'brand.name': 'domixi.',
+      'brand.name': 'D.O.M.I.X.I',
       'lang.vi': 'VI',
       'lang.en': 'EN',
       'lang.ariaLabel': 'Switch language between Vietnamese and English',
       'hero.sanctuaryTag': 'PERSONAL SANCTUARY',
       'hero.headline': 'A quiet corner\nto listen within.',
       'hero.subtitle': 'Capture your voice. Understand yourself each day.',
-      'auth.eyebrow': '•  DOMIXI ACCOUNT',
+      'auth.eyebrow': '•  D.O.M.I.X.I ACCOUNT',
       'auth.titleSignIn': 'Welcome back',
       'auth.titleSignUp': 'Begin your journey',
       'auth.subtitleSignIn': 'Sign in to open your personal voice journal.',
@@ -250,7 +258,7 @@ export class EnglishTranslationStrategy extends TranslationStrategy {
       'auth.passwordPlaceholder': 'Enter your password',
       'auth.submitSignIn': 'Sign In →',
       'auth.submitSignUp': 'Create Account →',
-      'auth.switchToSignUp': 'New to Domixi? Sign Up',
+      'auth.switchToSignUp': 'New to D.O.M.I.X.I? Sign Up',
       'auth.switchToSignIn': 'Already have an account? Sign In',
       'auth.demoEntry': 'Enter Demo Mode (1-Click) →',
       'auth.passwordHint': 'At least 8 characters',
@@ -333,7 +341,7 @@ export class EnglishTranslationStrategy extends TranslationStrategy {
       'symptom.soreThroat': 'Sore throat',
       'symptom.fatigue': 'Vocal fatigue',
       'symptom.dyspnea': 'Shortness of breath / Wheezing',
-      'safety.emergencyDyspnea': 'URGENT SAFETY NOTICE: You reported breathing difficulty or wheezing. If breathing is severe or you cannot speak full sentences, STOP using this app and seek immediate emergency medical care. DOMIXI does not assess severity or diagnose conditions.',
+      'safety.emergencyDyspnea': 'URGENT SAFETY NOTICE: You reported breathing difficulty or wheezing. If breathing is severe or you cannot speak full sentences, STOP using this app and seek immediate emergency medical care. D.O.M.I.X.I does not assess severity or diagnose conditions.',
 
       'journal.title': 'Personal Voice Journal & A/B Replay',
       'journal.subtitle': 'A/B comparison strictly pairs recordings from the same task. Empty days are displayed honestly.',
@@ -435,7 +443,15 @@ export class EnglishTranslationStrategy extends TranslationStrategy {
       'studio.syncStatusQueued': 'Queued offline',
       'screening.normal_variation': 'Normal voice variation',
       'screening.mild_vocal_fatigue_signal': 'Mild vocal fatigue signal (advisory only)',
+      'screening.hoarseness_vocal_signal': 'Elevated vocal roughness / hoarseness pattern (advisory only)',
+      'screening.respiratory_rhythm_signal': 'Speaking-rhythm pause or respiratory resonance variation (advisory only)',
       'screening.noisy_environment_recheck': 'Noisy environment — please re-record in a quieter spot',
+      'study.optInActive': 'Study Opt-In: Enabled (anonymized edge vectors only, Demo excluded)',
+      'study.saved': 'Anonymized opt-in study record saved',
+      'study.deduplicated': 'Study record already synced (idempotent deduplication)',
+      'study.queuedStudyLocal': 'Study endpoint offline — queued locally without affecting journal or streak',
+      'study.blockedByPolicy': 'Skipped study submission per privacy policy (Demo / QC blocked / Opt-out)',
+      'study.summaryCount': 'Stored study records summary',
     });
   }
 }

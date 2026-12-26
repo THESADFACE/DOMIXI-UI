@@ -481,7 +481,16 @@ export class DomixiPageViews {
     `;
   }
 
-  static renderInsightPage({ t, insightCards, latestPayload, latestAdvisory, techExpanded }) {
+  static renderInsightPage({
+    t,
+    insightCards,
+    latestPayload,
+    latestAdvisory,
+    techExpanded,
+    consent = null,
+    latestStudyResult = null,
+    studySummary = null,
+  }) {
     const cardsHtml = insightCards
       .map(
         (c) => `
@@ -541,6 +550,19 @@ export class DomixiPageViews {
             <div style="font-weight:700;margin-bottom:8px;">
               ${latestAdvisory ? escHtml(t(latestAdvisory.signalCode)) : escHtml(t('studio.screeningPlaceholder'))}
             </div>
+            ${
+              latestAdvisory
+                ? `<div class="dmx-mini-muted" style="margin-bottom:8px;">Confidence: ${Math.round((latestAdvisory.confidence ?? 0) * 100)}% · isMedicalDiagnosis: false</div>`
+                : ''
+            }
+            ${
+              consent?.researchOptIn || latestStudyResult || studySummary
+                ? `<div class="dmx-mini-muted" style="margin-bottom:10px;color:var(--dmx-color-garden-sage);font-weight:600;">
+                    ${escHtml(latestStudyResult ? t(`study.${latestStudyResult.status}`) : t('study.optInActive'))}
+                    ${studySummary ? ` · ${escHtml(t('study.summaryCount'))}: ${Number(studySummary.totalRecords ?? 0)} (isMedicalDiagnosis: false)` : ''}
+                  </div>`
+                : ''
+            }
             <button type="button" id="${DOMIXI_UI_IDS.btnRunScreening}" class="${DOMIXI_CSS_CLASSES.btnSecondary}">
               ${escHtml(t('studio.runScreening'))}
             </button>

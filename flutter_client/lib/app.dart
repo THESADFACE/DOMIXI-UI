@@ -23,7 +23,7 @@ class DomixiApp extends StatelessWidget {
       builder: (context, _) {
         return MaterialApp(
           key: const ValueKey(DomixiUiIds.appRoot),
-          title: 'DOMIXI',
+          title: 'D.O.M.I.X.I',
           debugShowCheckedModeBanner: false,
           theme: DomixiAppTheme.buildLightTheme(),
           home: container.authController.isAuthenticated
@@ -39,6 +39,7 @@ class DomixiApp extends StatelessWidget {
                   audioGuardEvaluator: container.audioGuardEvaluator,
                   syncRepository: container.syncRepository,
                   healthRiskGateway: container.healthRiskGateway,
+                  studyCollectionGateway: container.studyCollectionGateway,
                   treeStreakGame: container.treeStreakGame,
                   demoTreeStreakGame: container.demoTreeStreakGame,
                   journalRepository: container.journalRepository,

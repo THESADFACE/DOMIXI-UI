@@ -28,6 +28,8 @@ abstract final class DomixiAppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: DomixiTokens.brandBurgundy,
           foregroundColor: DomixiTokens.textOnDark,
+          disabledBackgroundColor: DomixiTokens.bgSegmentedTrack,
+          disabledForegroundColor: DomixiTokens.textPlaceholder,
           elevation: 0,
           minimumSize: const Size(0, 46),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -63,6 +65,27 @@ abstract final class DomixiAppTheme {
           borderRadius: BorderRadius.circular(DomixiTokens.radiusLg),
           side: const BorderSide(color: DomixiTokens.borderSubtle),
         ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? DomixiTokens.textOnDark
+              : DomixiTokens.textMuted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? DomixiTokens.brandBurgundy
+              : DomixiTokens.bgSegmentedTrack,
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? DomixiTokens.gardenSage
+              : Colors.transparent,
+        ),
+        checkColor: WidgetStateProperty.all(DomixiTokens.textOnDark),
+        side: const BorderSide(color: DomixiTokens.gardenSage, width: 1.5),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

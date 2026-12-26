@@ -27,6 +27,7 @@
 - **`REQ-AI-01` (Phân tích Bất thường & Nguy cơ Bệnh)**: Gửi vector đặc trưng (đã ẩn danh hóa, tuân thủ `docs/contracts/voice_feature_payload.schema.json`) lên Python AI Service để phân tích bất thường và ước lượng nguy cơ sức khỏe.
 - **`REQ-AI-02` (Khuyến cáo Y tế An toàn)**: Mọi kết quả phân tích bắt buộc hiển thị rõ đây là **tín hiệu sàng lọc tham khảo**, không thay thế chẩn đoán y khoa (`isMedicalDiagnosis: false`).
 - **`REQ-AI-03` (Insight 3 Phần Trung thực & Research Sandbox)**: Hiển thị nhận xét dạng ngôn ngữ tự nhiên gồm 3 phần (*Quan sát – Bối cảnh – Gợi ý*) có nhãn nguồn rõ ràng, ẩn thông số kỹ thuật trong ngăn kéo thu gọn, cảnh báo khẩn cấp nếu tự báo cáo khó thở nặng, và gắn nhãn `MINH HỌA NGHIÊN CỨU` cho khu vực thử nghiệm mô hình.
+- **`REQ-AI-04` (Trích xuất Đặc trưng Biên Thuần nhất & Sàng lọc Hô hấp/Khàn giọng `OPC_3`)**: Triển khai thuật toán DSP thuần nhất từ nguyên lý gốc trên cả 3 nền tảng (Python, Flutter/Dart, Web/JS) tạo 49 đặc trưng âm học + `embedding` 32 chiều (sai lệch số học `<= 1e-4`), kết hợp mô hình phân loại hô hấp/khàn giọng được huấn luyện và hiệu chỉnh nhiệt độ theo chia tách độc lập người nói (*speaker-independent split*) trên ngữ liệu `OPC_3`, giữ nguyên `VoiceFeaturePayload` v1.0.0 và `isMedicalDiagnosis: false`.
 
 ### Nhóm C — Hệ thống Minigame & Streak
 - **`REQ-GAME-01` (Minigame Trồng cây theo Streak)**: Hoàn thành phiên ghi âm hợp lệ hằng ngày giúp duy trì streak và nuôi cây phát triển qua các giai đoạn (hạt giống → mầm → cây non → trưởng thành → nở hoa).
@@ -37,6 +38,7 @@
 - **`REQ-SEC-01` (Strict Edge-First Privacy)**: Mặc định không bao giờ tải raw audio lên server; dữ liệu đồng bộ được cô lập hoàn toàn theo từng `userId` qua Firestore Security Rules và xác thực JWT trên Python AI Service.
 - **`REQ-SEC-02` (Kiểm thử Bảo mật Trước Deploy)**: Mọi bản phát hành phải vượt qua bài test Firestore Security Rules (Emulator Suite), Auth/IDOR, input validation, quét secret và SAST.
 - **`REQ-SEC-03` (Trung tâm Quyền riêng tư & Quản lý Dữ liệu)**: Tách biệt hoàn toàn dữ liệu Chế độ Demo và Chế độ Cá nhân/Nghiên cứu; đồng ý 3 tầng (nghe lại cục bộ, đồng bộ đặc trưng, opt-in nghiên cứu mặc định tắt); hỗ trợ Xuất dữ liệu 1-click và Xóa tận gốc 1-click (Cascade Hard-Delete).
+- **`REQ-STUDY-01` (Thu thập Dữ liệu Nghiên cứu Opt-in Ẩn danh `OPC_3`)**: Hỗ trợ đồng bộ bản ghi nghiên cứu tuân thủ `docs/contracts/study_collection_record.schema.json` qua `POST /v1/study/records` và thống kê tổng hợp ẩn danh qua `GET /v1/study/summary` với yêu cầu bắt buộc `researchOptIn: true`, từ chối dữ liệu `demo` và bản ghi QC `blocked`, tách riêng nhiệm vụ `daily_quest_v1` và `voice_postcard_v1`, lưu trữ cô lập theo `pseudonymousSubjectId` trong CSDL SQLite nội bộ (`data_private/study_collection.db`) không chứa 1 byte raw audio.
 
 ---
 
@@ -44,5 +46,5 @@
 - `v0.1.0`: Thiết lập bộ Rule Set đa IDE, cấu hình MCP, khung tài liệu, schema contract và Pre-Deploy Hook.
 - `v0.2.0`: Khởi tạo khung Flutter + Web + Python AI (OOP) + Design System song ngữ VI/EN từ Figma + Authentication (Đăng nhập / Đăng ký) + Registry ID/Class UI.
 - `v0.3.0`: Hoàn thiện thiết kế 6 trang đầy đủ cho Laptop & iPhone trên Figma + Thanh điều hướng thích ứng + Recorder/Audio Guard + Nghe lại cục bộ & Nhật ký A/B Replay + Voice Garden & Tree Guard + 3-Part Insight + Privacy Center (`PROP-20261226-02`).
-- `v0.4.0`: Tích hợp Firebase Auth/Firestore + `firestore.rules` + Python AI Service phân tích đặc trưng giọng nói nâng cao.
-- `v0.5.0`: Đóng gói phát hành đa nền tảng Web/iOS/Android hoàn chỉnh và mở rộng hệ sinh thái Minigame.
+- `v0.4.0`: Tích hợp hệ thống Trích xuất Đặc trưng Biên thuần nhất (`EdgeVoiceExtractor` 49+32 chiều đồng bộ Python/Dart/JS), mô hình sàng lọc hô hấp/khàn giọng `OPC_3` (`RespiratoryScreeningAnalyzer`), ngữ liệu benchmark ngoại tuyến và thu thập dữ liệu nghiên cứu opt-in (`PROP-20261226-03`).
+- `v0.5.0`: Tích hợp Firebase Auth/Firestore + `firestore.rules` + đóng gói phát hành đa nền tảng Web/iOS/Android hoàn chỉnh và mở rộng hệ sinh thái Minigame.

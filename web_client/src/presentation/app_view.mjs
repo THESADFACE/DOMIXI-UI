@@ -104,6 +104,8 @@ export class DomixiWebApp {
     this.selectedBId = null;
     this.latestPayload = null;
     this.latestAdvisory = null;
+    this.latestStudyResult = null;
+    this.studySummary = null;
     this.bufferWiped = false;
     this.formState = { displayName: '', email: '', password: '' };
 
@@ -258,6 +260,8 @@ export class DomixiWebApp {
       });
 
       const savedWav = this.consent.localReplay ? this.pendingTake.wavBytes : null;
+      const savedTags = [...this.selfReportTags];
+      const qcStatus = this.pendingTake.guard.status;
       await this.journalRepo.saveSession(
         this.appMode,
         {
@@ -266,11 +270,11 @@ export class DomixiWebApp {
           recordedAtUtc: nowIso,
           localDate,
           taskId: this.taskId,
-          qcStatus: this.pendingTake.guard.status,
+          qcStatus,
           durationMs: this.pendingTake.guard.durationMs,
           snrDb: this.pendingTake.guard.snrDb,
           waveformPeaks: this.pendingTake.guard.waveformPeaks,
-          selfReportTags: [...this.selfReportTags],
+          selfReportTags: savedTags,
           payload: extRes.value,
           isDemo: this.appMode === 'demo',
         },
@@ -278,6 +282,39 @@ export class DomixiWebApp {
       );
 
       this.latestAdvisory = await this.screeningGateway.screen(extRes.value, session.bearerToken);
+      if (this.consent.researchOptIn === true && this.appMode !== 'demo' && qcStatus !== 'blocked') {
+        try {
+          const studyRecord = {
+            schemaVersion: '1.0.0',
+            idempotencyKey,
+            pseudonymousSubjectId: session.pseudonymousSubjectId,
+            researchOptIn: true,
+            dataMode: 'personal',
+            taskId: this.taskId,
+            qcStatus,
+            selfReportTags: savedTags,
+            featurePayload: extRes.value,
+            screeningSummary: {
+              signalCode: this.latestAdvisory.signalCode,
+              confidence: this.latestAdvisory.confidence ?? 0.5,
+              analyzerVersions: this.latestAdvisory.analyzerVersions || {},
+              isMedicalDiagnosis: false,
+            },
+          };
+          this.latestStudyResult = await this.screeningGateway.submitStudyRecord(
+            studyRecord,
+            session.bearerToken,
+          );
+          const summary = await this.screeningGateway.fetchStudySummary(session.bearerToken);
+          if (summary) this.studySummary = summary;
+        } catch (_) {
+          this.latestStudyResult = Object.freeze({
+            status: 'queuedStudyLocal',
+            idempotencyKey,
+            isMedicalDiagnosis: false,
+          });
+        }
+      }
       this.pendingTake = null;
       this.selfReportTags = [];
       this.recorderFeedback = this.locale.t('recorder.savedToast');
@@ -423,6 +460,9 @@ export class DomixiWebApp {
         latestPayload: this.latestPayload || sessions[0]?.payload || null,
         latestAdvisory: this.latestAdvisory,
         techExpanded: this.techExpanded,
+        consent: this.consent,
+        latestStudyResult: this.latestStudyResult,
+        studySummary: this.studySummary,
       });
     }
     if (this.activeRoute === 'profile') {
@@ -472,7 +512,7 @@ export class DomixiWebApp {
       <main id="${DOMIXI_UI_IDS.screenStudio}" class="${DOMIXI_CSS_CLASSES.screenStudio} ${isIphone ? 'is-compact' : ''}">
         <aside id="${DOMIXI_UI_IDS.navSidebar}" class="${DOMIXI_CSS_CLASSES.navSidebar}" aria-label="Primary Navigation">
           <div class="dmx-nav-sidebar__brand">
-            <span id="${DOMIXI_UI_IDS.brandWordmark}" class="${DOMIXI_CSS_CLASSES.heroWordmark}" style="font-size:28px;">${t('brand.name')}</span>
+            <span id="${DOMIXI_UI_IDS.brandWordmark}" class="${DOMIXI_CSS_CLASSES.heroWordmark}" style="font-size:22px;letter-spacing:0.08em;">${t('brand.name')}</span>
             <span class="dmx-nav-sidebar__sub">VOICE GARDEN · v0.3</span>
           </div>
           <nav class="dmx-nav-sidebar__list">
@@ -538,7 +578,7 @@ export class DomixiWebApp {
     return `
       <div id="${DOMIXI_UI_IDS.appRoot}" class="${DOMIXI_CSS_CLASSES.appShell}">
         <div class="dmx-preview-bar">
-          <span>DOMIXI Responsive Preview:</span>
+          <span>D.O.M.I.X.I Responsive Preview:</span>
           <button type="button" data-viewport="laptop" class="${this.viewportMode === 'laptop' ? 'is-active' : ''}">Laptop (1440px)</button>
           <button type="button" data-viewport="iphone" class="${this.viewportMode === 'iphone' ? 'is-active' : ''}">iPhone (393px)</button>
         </div>
@@ -869,6 +909,8 @@ export class DomixiWebApp {
       this.pendingTake = null;
       this.latestPayload = null;
       this.latestAdvisory = null;
+      this.latestStudyResult = null;
+      this.studySummary = null;
       this.showHardDeleteModal = false;
       this.render();
     });
