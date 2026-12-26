@@ -7,7 +7,7 @@ final class EnTranslationStrategy implements TranslationStrategy {
   @override
   AppLanguage get language => AppLanguage.en;
   @override
-  String get brandName => 'domixi.';
+  String get brandName => 'D.O.M.I.X.I';
   @override
   String get heroSanctuaryTag => 'PERSONAL SANCTUARY';
   @override
@@ -19,7 +19,7 @@ final class EnTranslationStrategy implements TranslationStrategy {
   @override
   String get langSwitchAriaLabel => 'Switch language between Vietnamese and English';
   @override
-  String get authEyebrow => '•  DOMIXI ACCOUNT';
+  String get authEyebrow => '•  D.O.M.I.X.I ACCOUNT';
   @override
   String get authTitleSignIn => 'Welcome back';
   @override
@@ -51,7 +51,7 @@ final class EnTranslationStrategy implements TranslationStrategy {
   @override
   String get submitSignUp => 'Create Account →';
   @override
-  String get switchToSignUp => 'New to Domixi? Sign Up';
+  String get switchToSignUp => 'New to D.O.M.I.X.I? Sign Up';
   @override
   String get switchToSignIn => 'Already have an account? Sign In';
   @override
@@ -136,8 +136,19 @@ final class EnTranslationStrategy implements TranslationStrategy {
         'screening.normal_variation' => 'Normal voice variation',
         'screening.mild_vocal_fatigue_signal' =>
           'Mild vocal fatigue signal (advisory only)',
+        'screening.hoarseness_vocal_signal' =>
+          'Elevated vocal roughness / hoarseness pattern (advisory only)',
+        'screening.respiratory_rhythm_signal' =>
+          'Speaking-rhythm pause or respiratory resonance variation (advisory only)',
         'screening.noisy_environment_recheck' =>
           'Noisy environment — please re-record in a quieter spot',
+        'study.saved' => 'Anonymized opt-in study record saved',
+        'study.deduplicated' =>
+          'Study record already synced (idempotent deduplication)',
+        'study.skippedOfflineOrError' =>
+          'Study endpoint offline — personal journal & tree streak saved safely',
+        'study.blockedByPolicy' =>
+          'Skipped study submission per privacy policy (Demo / QC blocked / Opt-out)',
         _ => key,
       };
 }

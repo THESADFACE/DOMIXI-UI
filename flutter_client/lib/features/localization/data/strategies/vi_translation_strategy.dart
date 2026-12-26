@@ -7,7 +7,7 @@ final class ViTranslationStrategy implements TranslationStrategy {
   @override
   AppLanguage get language => AppLanguage.vi;
   @override
-  String get brandName => 'domixi.';
+  String get brandName => 'D.O.M.I.X.I';
   @override
   String get heroSanctuaryTag => 'KHÔNG GIAN CÁ NHÂN';
   @override
@@ -18,7 +18,7 @@ final class ViTranslationStrategy implements TranslationStrategy {
   @override
   String get langSwitchAriaLabel => 'Chuyển đổi ngôn ngữ Tiếng Việt / Tiếng Anh';
   @override
-  String get authEyebrow => '•  TÀI KHOẢN DOMIXI';
+  String get authEyebrow => '•  TÀI KHOẢN D.O.M.I.X.I';
   @override
   String get authTitleSignIn => 'Chào mừng trở lại';
   @override
@@ -134,8 +134,19 @@ final class ViTranslationStrategy implements TranslationStrategy {
         'screening.normal_variation' => 'Biến thiên giọng bình thường',
         'screening.mild_vocal_fatigue_signal' =>
           'Ghi nhận dấu hiệu mỏi giọng nhẹ (tham khảo)',
+        'screening.hoarseness_vocal_signal' =>
+          'Phát hiện dấu hiệu khàn giọng / độ ráp phổ âm (tham khảo)',
+        'screening.respiratory_rhythm_signal' =>
+          'Ghi nhận biến thiên nhịp ngắt hơi / cộng hưởng hô hấp (tham khảo)',
         'screening.noisy_environment_recheck' =>
           'Môi trường nhiễu — nên thu lại ở nơi yên tĩnh',
+        'study.saved' => 'Đã đóng góp bản ghi nghiên cứu ẩn danh (opt-in)',
+        'study.deduplicated' =>
+          'Bản ghi nghiên cứu đã được đồng bộ trước đó (chống trùng lặp)',
+        'study.skippedOfflineOrError' =>
+          'Nghiên cứu ngoại tuyến — nhật ký cá nhân và cây vẫn được lưu bình thường',
+        'study.blockedByPolicy' =>
+          'Không gửi nghiên cứu theo chính sách bảo mật (Demo / Chặn QC / Chưa Opt-in)',
         _ => key,
       };
 }

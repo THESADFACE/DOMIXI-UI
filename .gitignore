@@ -14,3 +14,9 @@ serviceAccountKey*.json
 *.key
 .pre_deploy_verified
 
+# Local private datasets & SQLite study databases (never commit)
+backend_ai/data_private/
+*.db
+*.db-wal
+*.db-shm
+

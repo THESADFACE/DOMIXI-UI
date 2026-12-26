@@ -17,6 +17,7 @@ const orderedModules = [
   'core/ui_ids.mjs',
   'localization/translations.mjs',
   'auth/auth_domain.mjs',
+  'voice/edge_extractor_weights_v1.mjs',
   'voice/edge_audio_pipeline.mjs',
   'voice/audio_guard_and_replay.mjs',
   'journal/voice_journal_repository.mjs',

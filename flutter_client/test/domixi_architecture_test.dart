@@ -237,6 +237,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const ValueKey(DomixiUiIds.screenAuth)), findsOneWidget);
+      final appWidget = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(appWidget.title, 'D.O.M.I.X.I');
+      expect(find.text('D.O.M.I.X.I'), findsOneWidget);
+      expect(find.text('domixi.'), findsNothing);
       expect(tester.takeException(), isNull);
 
       await tester.tap(find.byKey(const ValueKey(DomixiUiIds.ctrlLangOptEn)));
@@ -248,6 +252,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const ValueKey(DomixiUiIds.screenStudio)), findsOneWidget);
+      expect(find.text('D.O.M.I.X.I'), findsOneWidget);
+      expect(find.text('domixi.'), findsNothing);
       final demoSessions = container.journalRepository.listSessions('demo');
       expect(demoSessions.length, 3);
       for (final s in demoSessions) {
@@ -260,7 +266,30 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('All 6 pages render without overflow at narrow Laptop (960x680), 1440x900, and narrow iPhone (360x740)', (tester) async {
+    testWidgets('Auth screen and all 6 pages render without overflow across 320px to 1920px viewports', (tester) async {
+      final viewports = [
+        const Size(320, 640),
+        const Size(360, 740),
+        const Size(393, 852),
+        const Size(960, 680),
+        const Size(1440, 900),
+        const Size(1920, 1080),
+      ];
+
+      // 1. Verify Auth screen across all viewports
+      for (final viewport in viewports) {
+        final authContainer = DomixiContainer(
+          audioBridge: _FakeLiveAudioPlatformBridge(),
+          healthRiskGateway: _FakeHealthRiskGateway(),
+        );
+        await setViewport(tester, viewport);
+        await tester.pumpWidget(DomixiApp(container: authContainer));
+        await tester.pumpAndSettle();
+        expect(find.text('D.O.M.I.X.I'), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: 'Auth overflow at $viewport');
+      }
+
+      // 2. Verify all 6 Shell pages + active recording state across all viewports
       final bridge = _FakeLiveAudioPlatformBridge();
       final container = DomixiContainer(
         audioBridge: bridge,
@@ -274,11 +303,7 @@ void main() {
         container.authController.session!.pseudonymousSubjectId.value,
       );
 
-      for (final viewport in [
-        const Size(960, 680),
-        const Size(1440, 900),
-        const Size(360, 740),
-      ]) {
+      for (final viewport in viewports) {
         await setViewport(tester, viewport);
         await tester.pumpWidget(DomixiApp(container: container));
         await tester.pumpAndSettle();

@@ -96,7 +96,10 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
                                     child: ConstrainedBox(
                                       constraints:
                                           const BoxConstraints(maxWidth: 420),
-                                      child: _buildAuthForm(isSignUp),
+                                      child: _buildAuthForm(
+                                        isSignUp,
+                                        isLaptop: true,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -121,7 +124,7 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
                         ),
                       ),
                       const SizedBox(height: DomixiTokens.spacingLg),
-                      _buildAuthForm(isSignUp),
+                      _buildAuthForm(isSignUp, isLaptop: false),
                     ],
                   ),
                 );
@@ -146,7 +149,7 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
     }
   }
 
-  Widget _buildAuthForm(bool isSignUp) {
+  Widget _buildAuthForm(bool isSignUp, {required bool isLaptop}) {
     final copy = widget.localeController.copy;
     final isVi = widget.localeController.language == AppLanguage.vi;
     final auth = widget.authController;
@@ -171,8 +174,8 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
           Text(
             isSignUp ? copy.authTitleSignUp : copy.authTitleSignIn,
             key: const ValueKey(DomixiUiIds.authTitle),
-            style: const TextStyle(
-              fontSize: 34,
+            style: TextStyle(
+              fontSize: isLaptop ? 34 : 26,
               fontWeight: FontWeight.w700,
               color: DomixiTokens.textPrimary,
             ),
@@ -241,6 +244,7 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
             fieldId: DomixiUiIds.fieldPassword,
             inputId: DomixiUiIds.inputPassword,
             label: copy.passwordLabel,
+            labelHint: isVi ? 'Tối thiểu 8 ký tự' : 'At least 8 characters',
             hint: copy.passwordPlaceholder,
             controller: _passwordCtrl,
             obscureText: _obscurePassword,
@@ -311,7 +315,30 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
               ),
             ),
           ),
-          const Divider(height: 20),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: [
+                const Expanded(
+                  child: Divider(color: DomixiTokens.borderSubtle, height: 1),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text(
+                    isVi ? 'HOẶC' : 'OR',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: DomixiTokens.textMuted,
+                    ),
+                  ),
+                ),
+                const Expanded(
+                  child: Divider(color: DomixiTokens.borderSubtle, height: 1),
+                ),
+              ],
+            ),
+          ),
           OutlinedButton(
             key: const ValueKey(DomixiUiIds.btnDemoEntry),
             style: OutlinedButton.styleFrom(
@@ -383,25 +410,26 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
     required VoidCallback onTap,
   }) {
     return Expanded(
-      child: InkWell(
-        key: ValueKey(keyId),
+      child: Material(
+        color: active ? DomixiTokens.bgCard : Colors.transparent,
         borderRadius: BorderRadius.circular(DomixiTokens.radiusSm),
-        onTap: onTap,
-        child: Container(
-          height: 41,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? DomixiTokens.bgCard : Colors.transparent,
-            borderRadius: BorderRadius.circular(DomixiTokens.radiusSm),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-              color: active
-                  ? DomixiTokens.brandBurgundy
-                  : DomixiTokens.textMuted,
+        child: InkWell(
+          key: ValueKey(keyId),
+          borderRadius: BorderRadius.circular(DomixiTokens.radiusSm),
+          onTap: onTap,
+          child: SizedBox(
+            height: 41,
+            child: Center(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  color: active
+                      ? DomixiTokens.brandBurgundy
+                      : DomixiTokens.textMuted,
+                ),
+              ),
             ),
           ),
         ),
@@ -413,6 +441,7 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
     required String fieldId,
     required String inputId,
     required String label,
+    String? labelHint,
     required String hint,
     required TextEditingController controller,
     bool obscureText = false,
@@ -432,13 +461,28 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
       key: ValueKey(fieldId),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: DomixiTokens.textPrimary,
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: DomixiTokens.textPrimary,
+                ),
+              ),
+            ),
+            if (labelHint != null)
+              Text(
+                labelHint,
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: DomixiTokens.textMuted,
+                ),
+              ),
+          ],
         ),
         const SizedBox(height: DomixiTokens.spacingSm),
         TextField(

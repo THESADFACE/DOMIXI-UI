@@ -15,13 +15,20 @@ class PiiAndHealthLogScrubber:
             "phone",
             "rawaudio",
             "wavbase64",
+            "wavbytes",
             "pcmbytes",
+            "audiobytes",
+            "audiofile",
             "features",
             "mfccmean",
             "mfccstd",
             "embedding",
             "advisoryvi",
             "advisoryen",
+            "selfreporttags",
+            "featurepayload",
+            "screeningsummary",
+            "signalcode",
         }
     )
 
