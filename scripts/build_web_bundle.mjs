@@ -18,9 +18,15 @@ const orderedModules = [
   'localization/translations.mjs',
   'auth/auth_domain.mjs',
   'voice/edge_audio_pipeline.mjs',
+  'voice/audio_guard_and_replay.mjs',
+  'journal/voice_journal_repository.mjs',
   'minigame/tree_streak_engine.mjs',
   'screening/health_screening_service.mjs',
+  'screening/voice_insight_presenter.mjs',
   'presentation/language_slider.mjs',
+  'presentation/botanical_tree_svg.mjs',
+  'presentation/waveform_svg.mjs',
+  'presentation/page_views.mjs',
   'presentation/app_view.mjs',
 ];
 

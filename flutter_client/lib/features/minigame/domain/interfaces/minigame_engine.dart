@@ -21,18 +21,36 @@ enum TreeGrowthStage {
   }
 }
 
+final class WeeklyRecapSummary {
+  const WeeklyRecapSummary({
+    required this.sessionsCount,
+    required this.guardedDaysCount,
+    required this.streakDays,
+    required this.stage,
+  });
+
+  final int sessionsCount;
+  final int guardedDaysCount;
+  final int streakDays;
+  final TreeGrowthStage stage;
+}
+
 final class MinigameProgress {
   const MinigameProgress({
     required this.engineId,
     required this.streakDays,
     required this.stage,
     required this.lastRecordedLocalDate,
+    this.treeName = 'Cây Nhỏ',
+    this.guardShields = 2,
   });
 
   final String engineId;
   final int streakDays;
   final TreeGrowthStage stage;
   final String? lastRecordedLocalDate;
+  final String treeName;
+  final int guardShields;
 }
 
 /// Mandatory Rule #3 abstract interface for gamification extensibility (OCP).

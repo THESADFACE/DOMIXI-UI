@@ -16,17 +16,20 @@ final class AuthController extends ChangeNotifier {
   AsyncFlowStatus _status = AsyncFlowStatus.idle;
   UserSession? _session;
   String? _errorMessageKey;
+  String? _invalidField;
 
   AuthMode get mode => _mode;
   AsyncFlowStatus get status => _status;
   UserSession? get session => _session;
   String? get errorMessageKey => _errorMessageKey;
+  String? get invalidField => _invalidField;
   bool get isAuthenticated => _session != null;
 
   void setMode(AuthMode nextMode) {
     if (_mode == nextMode) return;
     _mode = nextMode;
     _errorMessageKey = null;
+    _invalidField = null;
     notifyListeners();
   }
 
@@ -34,14 +37,23 @@ final class AuthController extends ChangeNotifier {
     setMode(_mode == AuthMode.signIn ? AuthMode.signUp : AuthMode.signIn);
   }
 
-  Future<void> submit({
+  Future<bool> submit({
     required String emailRaw,
     required String passwordRaw,
     String displayNameRaw = '',
   }) async {
     _status = AsyncFlowStatus.loading;
     _errorMessageKey = null;
+    _invalidField = null;
     notifyListeners();
+
+    if (_mode == AuthMode.signUp && displayNameRaw.trim().isEmpty) {
+      _status = AsyncFlowStatus.error;
+      _errorMessageKey = 'auth.errorEmptyName';
+      _invalidField = 'displayName';
+      notifyListeners();
+      return false;
+    }
 
     final emailResult = EmailAddress.create(emailRaw);
     final passwordResult = PasswordValue.create(passwordRaw);
@@ -49,14 +61,16 @@ final class AuthController extends ChangeNotifier {
     if (emailResult case FailureResult(failure: final f)) {
       _status = AsyncFlowStatus.error;
       _errorMessageKey = f.messageKey;
+      _invalidField = 'email';
       notifyListeners();
-      return;
+      return false;
     }
     if (passwordResult case FailureResult(failure: final f)) {
       _status = AsyncFlowStatus.error;
       _errorMessageKey = f.messageKey;
+      _invalidField = 'password';
       notifyListeners();
-      return;
+      return false;
     }
 
     final email = (emailResult as Success<EmailAddress, ValidationFailure>).value;
@@ -71,10 +85,12 @@ final class AuthController extends ChangeNotifier {
             password: password,
           );
 
+    var ok = false;
     result.fold(
       onSuccess: (userSession) {
         _session = userSession;
         _status = AsyncFlowStatus.success;
+        ok = true;
       },
       onFailure: (failure) {
         _status = AsyncFlowStatus.error;
@@ -82,6 +98,7 @@ final class AuthController extends ChangeNotifier {
       },
     );
     notifyListeners();
+    return ok;
   }
 
   Future<void> signOut() async {
@@ -89,6 +106,7 @@ final class AuthController extends ChangeNotifier {
     _session = null;
     _status = AsyncFlowStatus.idle;
     _errorMessageKey = null;
+    _invalidField = null;
     notifyListeners();
   }
 }
