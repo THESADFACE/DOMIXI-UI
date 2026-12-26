@@ -19,14 +19,16 @@ final class RestHealthRiskGateway implements HealthRiskGateway {
     required String bearerToken,
   }) async {
     try {
-      final response = await _client.post(
-        Uri.parse('$baseUrl/v1/voice/screen'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $bearerToken',
-        },
-        body: jsonEncode(featurePayloadJson),
-      );
+      final response = await _client
+          .post(
+            Uri.parse('$baseUrl/v1/voice/screen'),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $bearerToken',
+            },
+            body: jsonEncode(featurePayloadJson),
+          )
+          .timeout(const Duration(seconds: 3));
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body) as Map<String, dynamic>;

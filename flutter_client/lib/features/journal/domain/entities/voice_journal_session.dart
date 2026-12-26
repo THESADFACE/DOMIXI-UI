@@ -74,6 +74,9 @@ final class LocalVoiceJournalRepository {
     }
   }
 
+  Future<Uint8List?> getLocalAudioWav(String mode, String sessionId) =>
+      _replayStore.getWav(mode, sessionId);
+
   Future<void> deleteSession(String mode, String sessionId) async {
     _buckets[mode]?.removeWhere((s) => s.sessionId == sessionId);
     await _replayStore.deleteWav(mode, sessionId);

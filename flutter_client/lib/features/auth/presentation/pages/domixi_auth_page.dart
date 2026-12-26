@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/registry/domixi_ui_ids.dart';
 import '../../../../core/result/result.dart';
 import '../../../../core/theme/design_tokens.dart';
+import '../../../localization/domain/entities/app_language.dart';
 import '../../../localization/presentation/controllers/locale_controller.dart';
 import '../../../localization/presentation/widgets/domixi_language_slider.dart';
 import '../controllers/auth_controller.dart';
@@ -70,24 +71,33 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
                         ),
                         Expanded(
                           flex: 6,
-                          child: Stack(
+                          child: Column(
                             children: [
-                              Positioned(
-                                top: DomixiTokens.spacingSm,
-                                right: DomixiTokens.spacingLg,
-                                child: DomixiLanguageSlider(
-                                  controller: widget.localeController,
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: DomixiTokens.spacingXs,
+                                    right: DomixiTokens.spacingLg,
+                                    bottom: DomixiTokens.spacingSm,
+                                  ),
+                                  child: DomixiLanguageSlider(
+                                    controller: widget.localeController,
+                                  ),
                                 ),
                               ),
-                              Center(
-                                child: SingleChildScrollView(
-                                  padding: const EdgeInsets.all(
-                                    DomixiTokens.spacingXl,
-                                  ),
-                                  child: ConstrainedBox(
-                                    constraints:
-                                        const BoxConstraints(maxWidth: 420),
-                                    child: _buildAuthForm(isSignUp),
+                              Expanded(
+                                child: Center(
+                                  child: SingleChildScrollView(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: DomixiTokens.spacingXl,
+                                      vertical: DomixiTokens.spacingMd,
+                                    ),
+                                    child: ConstrainedBox(
+                                      constraints:
+                                          const BoxConstraints(maxWidth: 420),
+                                      child: _buildAuthForm(isSignUp),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -123,8 +133,22 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
     );
   }
 
+  Future<void> _submitPersonalAuth() async {
+    final ok = await widget.authController.submit(
+      emailRaw: _emailCtrl.text,
+      passwordRaw: _passwordCtrl.text,
+      displayNameRaw: _nameCtrl.text,
+    );
+    if (ok && mounted) {
+      _passwordCtrl.clear();
+      setState(() => _obscurePassword = true);
+      widget.onPersonalAuthSuccess?.call();
+    }
+  }
+
   Widget _buildAuthForm(bool isSignUp) {
     final copy = widget.localeController.copy;
+    final isVi = widget.localeController.language == AppLanguage.vi;
     final auth = widget.authController;
 
     return Container(
@@ -195,6 +219,9 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
               label: copy.displayNameLabel,
               hint: copy.displayNamePlaceholder,
               controller: _nameCtrl,
+              isInvalid: auth.invalidField == 'displayName',
+              textInputAction: TextInputAction.next,
+              onChanged: (_) => auth.clearErrorForField('displayName'),
             ),
             const SizedBox(height: DomixiTokens.spacingMd),
           ],
@@ -205,6 +232,9 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
             hint: copy.emailPlaceholder,
             controller: _emailCtrl,
             keyboardType: TextInputType.emailAddress,
+            isInvalid: auth.invalidField == 'email',
+            textInputAction: TextInputAction.next,
+            onChanged: (_) => auth.clearErrorForField('email'),
           ),
           const SizedBox(height: DomixiTokens.spacingMd),
           _buildInputField(
@@ -214,9 +244,18 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
             hint: copy.passwordPlaceholder,
             controller: _passwordCtrl,
             obscureText: _obscurePassword,
+            isInvalid: auth.invalidField == 'password',
+            textInputAction: TextInputAction.done,
+            onChanged: (_) => auth.clearErrorForField('password'),
+            onSubmitted: (_) => _submitPersonalAuth(),
             suffixIcon: IconButton(
-              icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+              icon: Icon(
+                _obscurePassword
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
+              ),
+              onPressed: () =>
+                  setState(() => _obscurePassword = !_obscurePassword),
             ),
           ),
           if (auth.errorMessageKey != null) ...[
@@ -252,17 +291,7 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
               ),
               onPressed: auth.status == AsyncFlowStatus.loading
                   ? null
-                  : () async {
-                      final ok = await auth.submit(
-                        emailRaw: _emailCtrl.text,
-                        passwordRaw: _passwordCtrl.text,
-                        displayNameRaw: _nameCtrl.text,
-                      );
-                      if (ok) {
-                        _passwordCtrl.clear();
-                        widget.onPersonalAuthSuccess?.call();
-                      }
-                    },
+                  : _submitPersonalAuth,
               child: Text(
                 isSignUp ? copy.submitSignUp : copy.submitSignIn,
                 style: const TextStyle(fontWeight: FontWeight.w700),
@@ -285,18 +314,42 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
           const Divider(height: 20),
           OutlinedButton(
             key: const ValueKey(DomixiUiIds.btnDemoEntry),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: DomixiTokens.brandBurgundy,
+              side: const BorderSide(
+                color: DomixiTokens.brandBurgundy,
+                width: 1.5,
+              ),
+              shape: const StadiumBorder(),
+            ),
             onPressed: () async {
               auth.setMode(AuthMode.signIn);
               final ok = await auth.submit(
                 emailRaw: 'demo@domixi.vn',
                 passwordRaw: 'password123',
               );
-              if (ok) {
+              if (ok && mounted) {
                 _passwordCtrl.clear();
+                setState(() => _obscurePassword = true);
                 widget.onDemoEntry?.call();
               }
             },
-            child: const Text('Demo Mode →'),
+            child: Text(
+              isVi
+                  ? 'Dùng thử nhanh (Chế độ Demo) →'
+                  : 'Quick Try (Demo Mode) →',
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            isVi
+                ? 'Dữ liệu mẫu tách biệt hoàn toàn với tài khoản cá nhân.'
+                : 'Sample data stays completely separate from personal accounts.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 11,
+              color: DomixiTokens.textMuted,
+            ),
           ),
           const SizedBox(height: DomixiTokens.spacingSm),
           Center(
@@ -363,9 +416,18 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
     required String hint,
     required TextEditingController controller,
     bool obscureText = false,
+    bool isInvalid = false,
     TextInputType? keyboardType,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onChanged,
+    ValueChanged<String>? onSubmitted,
     Widget? suffixIcon,
   }) {
+    const errorRed = Color(0xFFC62828);
+    final invalidBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(DomixiTokens.radiusSm),
+      borderSide: const BorderSide(color: errorRed, width: 1.5),
+    );
     return Column(
       key: ValueKey(fieldId),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -384,9 +446,15 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
           controller: controller,
           obscureText: obscureText,
           keyboardType: keyboardType,
+          textInputAction: textInputAction,
+          onChanged: onChanged,
+          onSubmitted: onSubmitted,
           decoration: InputDecoration(
             hintText: hint,
             suffixIcon: suffixIcon,
+            fillColor: isInvalid ? const Color(0xFFFFF8F7) : null,
+            enabledBorder: isInvalid ? invalidBorder : null,
+            focusedBorder: isInvalid ? invalidBorder : null,
           ),
         ),
       ],

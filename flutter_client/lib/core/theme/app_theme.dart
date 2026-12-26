@@ -6,7 +6,15 @@ abstract final class DomixiAppTheme {
   static ThemeData buildLightTheme() {
     return ThemeData(
       useMaterial3: true,
+      splashFactory: InkRipple.splashFactory,
       fontFamily: DomixiTokens.fontFamily,
+      fontFamilyFallback: const [
+        '-apple-system',
+        'BlinkMacSystemFont',
+        'Segoe UI',
+        'Roboto',
+        'sans-serif',
+      ],
       scaffoldBackgroundColor: DomixiTokens.bgCanvas,
       colorScheme: const ColorScheme.light(
         primary: DomixiTokens.brandBurgundy,
@@ -15,6 +23,46 @@ abstract final class DomixiAppTheme {
         onSecondary: DomixiTokens.textOnDark,
         surface: DomixiTokens.bgCard,
         onSurface: DomixiTokens.textPrimary,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: DomixiTokens.brandBurgundy,
+          foregroundColor: DomixiTokens.textOnDark,
+          elevation: 0,
+          minimumSize: const Size(0, 46),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(DomixiTokens.radiusMd),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: DomixiTokens.brandBurgundy,
+          side: const BorderSide(color: DomixiTokens.borderSubtle),
+          minimumSize: const Size(0, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(DomixiTokens.radiusMd),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: DomixiTokens.bgCard,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(DomixiTokens.radiusLg),
+          side: const BorderSide(color: DomixiTokens.borderSubtle),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

@@ -80,88 +80,106 @@ class VoiceRingsHeroPanel extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          Positioned.fill(
+          const Positioned.fill(
             child: CustomPaint(
-              key: const ValueKey(DomixiUiIds.blockVoiceRings),
-              painter: const ConcentricVoiceRingsPainter(),
+              key: ValueKey(DomixiUiIds.blockVoiceRings),
+              painter: ConcentricVoiceRingsPainter(),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final content = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    copy.brandName,
-                    key: const ValueKey(DomixiUiIds.brandWordmark),
-                    style: TextStyle(
-                      fontSize: compact ? 28 : 39,
-                      fontWeight: FontWeight.w700,
-                      color: DomixiTokens.textOnDark,
-                    ),
-                  ),
-                  if (topRightControl != null)
-                    topRightControl!
-                  else
-                    Text(
-                      copy.heroSanctuaryTag,
-                      key: const ValueKey(DomixiUiIds.brandSanctuaryTag),
-                      style: const TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.5,
-                        color: DomixiTokens.voicePeach,
-                      ),
-                    ),
-                ],
-              ),
-              if (compact) const SizedBox(height: 112),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (compact)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Text(
-                        copy.heroSanctuaryTag,
-                        key: const ValueKey(DomixiUiIds.brandSanctuaryTag),
-                        style: const TextStyle(
-                          fontSize: 10,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        copy.brandName,
+                        key: const ValueKey(DomixiUiIds.brandWordmark),
+                        style: TextStyle(
+                          fontSize: compact ? 28 : 39,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 1.5,
-                          color: DomixiTokens.voicePeach,
+                          color: DomixiTokens.textOnDark,
                         ),
                       ),
-                    )
-                  else
-                    const Divider(
-                      color: DomixiTokens.borderWineRing,
-                      height: 24,
-                    ),
-                  Text(
-                    copy.heroHeadline,
-                    key: const ValueKey(DomixiUiIds.heroHeadline),
-                    style: TextStyle(
-                      fontSize: compact ? 28 : 42,
-                      height: 1.18,
-                      fontWeight: FontWeight.w700,
-                      color: DomixiTokens.textOnDark,
-                    ),
+                      if (topRightControl != null)
+                        topRightControl!
+                      else
+                        Flexible(
+                          child: Text(
+                            copy.heroSanctuaryTag,
+                            key: const ValueKey(DomixiUiIds.brandSanctuaryTag),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.5,
+                              color: DomixiTokens.voicePeach,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
-                  const SizedBox(height: DomixiTokens.spacingSm),
-                  Text(
-                    copy.heroSubtitle,
-                    key: const ValueKey(DomixiUiIds.heroSubtitle),
-                    style: TextStyle(
-                      fontSize: compact ? 13 : 15,
-                      color: DomixiTokens.textOnDarkMuted,
-                    ),
+                  if (compact) const SizedBox(height: 96),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (compact)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            copy.heroSanctuaryTag,
+                            key: const ValueKey(DomixiUiIds.brandSanctuaryTag),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.5,
+                              color: DomixiTokens.voicePeach,
+                            ),
+                          ),
+                        )
+                      else
+                        const Divider(
+                          color: DomixiTokens.borderWineRing,
+                          height: 24,
+                        ),
+                      Text(
+                        copy.heroHeadline,
+                        key: const ValueKey(DomixiUiIds.heroHeadline),
+                        style: TextStyle(
+                          fontSize: compact ? 26 : 40,
+                          height: 1.18,
+                          fontWeight: FontWeight.w700,
+                          color: DomixiTokens.textOnDark,
+                        ),
+                      ),
+                      const SizedBox(height: DomixiTokens.spacingSm),
+                      Text(
+                        copy.heroSubtitle,
+                        key: const ValueKey(DomixiUiIds.heroSubtitle),
+                        style: TextStyle(
+                          fontSize: compact ? 13 : 15,
+                          color: DomixiTokens.textOnDarkMuted,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
-              ),
-            ],
+              );
+
+              if (!constraints.hasBoundedHeight) {
+                return content;
+              }
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: content,
+                ),
+              );
+            },
           ),
         ],
       ),
