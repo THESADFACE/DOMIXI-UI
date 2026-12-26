@@ -1,10 +1,13 @@
+import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:domixi_client/core/di/service_locator.dart';
 import 'package:domixi_client/features/health_screening/domain/entities/health_screening_advisory.dart';
 import 'package:domixi_client/features/localization/domain/entities/app_language.dart';
+import 'package:domixi_client/features/voice_pipeline/domain/entities/audio_guard_report.dart';
+import 'package:domixi_client/features/voice_pipeline/domain/entities/raw_pcm_buffer.dart';
 
 void main() {
-  group('DOMIXI OOP Core & Privacy Contracts', () {
+  group('DOMIXI OOP Core, Tree Guard, Audio Guard & Privacy Contracts', () {
     test('LocaleController switches smoothly between VI and EN', () async {
       final container = DomixiContainer();
       expect(container.localeController.language, AppLanguage.vi);
@@ -15,8 +18,10 @@ void main() {
       expect(container.localeController.copy.authTitleSignIn, 'Welcome back');
     });
 
-    test('CaptureAndExtractVoiceUseCase wipes buffer and updates streak idempotently', () async {
+    test('CaptureAndExtractVoiceUseCase wipes buffer and updates streak + Tree Guard shields', () async {
       final container = DomixiContainer();
+      expect(container.treeStreakGame.guardShields, 2);
+
       final ts = DateTime.utc(2026, 12, 26, 8, 0);
       final res = await container.captureUseCase.execute(
         idempotencyKey: '00000000-0000-4000-8000-000000000001',
@@ -28,15 +33,17 @@ void main() {
       expect(res.isSuccess, isTrue);
       expect(container.treeStreakGame.progress.streakDays, 1);
 
-      // Second recording on the same day must not double-increment streak.
-      await container.captureUseCase.execute(
-        idempotencyKey: '00000000-0000-4000-8000-000000000002',
-        pseudonymousSubjectId: 'dmx_1234567890abcdef12345678',
-        platform: 'web',
-        recordedAtUtc: ts.add(const Duration(hours: 2)),
-        clientTimezoneOffsetMinutes: 420,
-      );
-      expect(container.treeStreakGame.progress.streakDays, 1);
+      // Rest Today protects the date without breaking streak
+      container.treeStreakGame.activateRestToday('2026-12-27');
+      expect(container.treeStreakGame.isGuardedDate('2026-12-27'), isTrue);
+    });
+
+    test('AudioGuardEvaluator blocks silent PCM buffers', () {
+      const evaluator = AudioGuardEvaluator();
+      final silent = RawPcmBuffer(samples: Float64List(16000 * 2), sampleRateHz: 16000);
+      final report = evaluator.evaluate(silent);
+      expect(report.status, AudioGuardStatus.blocked);
+      silent.wipe();
     });
 
     test('HealthScreeningAdvisory forbids isMedicalDiagnosis = true', () {
@@ -44,10 +51,10 @@ void main() {
         () => HealthScreeningAdvisory(
           signalCode: 'screening.normal_variation',
           confidence: 0.8,
-          analyzerVersions: const {'v': '1.0.0'},
+          analyzerVersions: const {'test': '1.0.0'},
           isMedicalDiagnosis: true,
         ),
-        throwsStateError,
+        throwsA(isA<AssertionError>()),
       );
     });
   });

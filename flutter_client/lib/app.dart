@@ -3,7 +3,8 @@ import 'core/di/service_locator.dart';
 import 'core/registry/domixi_ui_ids.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/pages/domixi_auth_page.dart';
-import 'features/minigame/presentation/pages/domixi_studio_page.dart';
+import 'features/navigation/presentation/pages/domixi_main_shell_page.dart';
+import 'features/privacy/domain/privacy_consent_state.dart';
 
 class DomixiApp extends StatelessWidget {
   const DomixiApp({required this.container, super.key});
@@ -24,17 +25,25 @@ class DomixiApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: DomixiAppTheme.buildLightTheme(),
           home: container.authController.isAuthenticated
-              ? DomixiStudioPage(
+              ? DomixiMainShellPage(
                   localeController: container.localeController,
                   authController: container.authController,
+                  navigationController: container.navigationController,
+                  privacyController: container.privacyController,
                   captureUseCase: container.captureUseCase,
                   syncRepository: container.syncRepository,
                   healthRiskGateway: container.healthRiskGateway,
-                  minigameEngine: container.treeStreakGame,
+                  treeStreakGame: container.treeStreakGame,
+                  journalRepository: container.journalRepository,
+                  insightPresenter: container.insightPresenter,
                 )
               : DomixiAuthPage(
                   localeController: container.localeController,
                   authController: container.authController,
+                  onPersonalAuthSuccess: () =>
+                      container.privacyController.setMode(DomixiAppMode.personal),
+                  onDemoEntry: () =>
+                      container.privacyController.setMode(DomixiAppMode.demo),
                 ),
         );
       },

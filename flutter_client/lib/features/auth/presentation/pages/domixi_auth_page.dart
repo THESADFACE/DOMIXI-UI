@@ -12,11 +12,15 @@ class DomixiAuthPage extends StatefulWidget {
   const DomixiAuthPage({
     required this.localeController,
     required this.authController,
+    this.onPersonalAuthSuccess,
+    this.onDemoEntry,
     super.key,
   });
 
   final LocaleController localeController;
   final AuthController authController;
+  final VoidCallback? onPersonalAuthSuccess;
+  final VoidCallback? onDemoEntry;
 
   @override
   State<DomixiAuthPage> createState() => _DomixiAuthPageState();
@@ -26,6 +30,7 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
   final _nameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
+  bool _obscurePassword = true;
 
   @override
   void dispose() {
@@ -208,7 +213,11 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
             label: copy.passwordLabel,
             hint: copy.passwordPlaceholder,
             controller: _passwordCtrl,
-            obscureText: true,
+            obscureText: _obscurePassword,
+            suffixIcon: IconButton(
+              icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+            ),
           ),
           if (auth.errorMessageKey != null) ...[
             const SizedBox(height: DomixiTokens.spacingMd),
@@ -243,11 +252,17 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
               ),
               onPressed: auth.status == AsyncFlowStatus.loading
                   ? null
-                  : () => auth.submit(
+                  : () async {
+                      final ok = await auth.submit(
                         emailRaw: _emailCtrl.text,
                         passwordRaw: _passwordCtrl.text,
                         displayNameRaw: _nameCtrl.text,
-                      ),
+                      );
+                      if (ok) {
+                        _passwordCtrl.clear();
+                        widget.onPersonalAuthSuccess?.call();
+                      }
+                    },
               child: Text(
                 isSignUp ? copy.submitSignUp : copy.submitSignIn,
                 style: const TextStyle(fontWeight: FontWeight.w700),
@@ -266,6 +281,22 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
                 fontSize: 12,
               ),
             ),
+          ),
+          const Divider(height: 20),
+          OutlinedButton(
+            key: const ValueKey(DomixiUiIds.btnDemoEntry),
+            onPressed: () async {
+              auth.setMode(AuthMode.signIn);
+              final ok = await auth.submit(
+                emailRaw: 'demo@domixi.vn',
+                passwordRaw: 'password123',
+              );
+              if (ok) {
+                _passwordCtrl.clear();
+                widget.onDemoEntry?.call();
+              }
+            },
+            child: const Text('Demo Mode →'),
           ),
           const SizedBox(height: DomixiTokens.spacingSm),
           Center(
@@ -333,6 +364,7 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
     required TextEditingController controller,
     bool obscureText = false,
     TextInputType? keyboardType,
+    Widget? suffixIcon,
   }) {
     return Column(
       key: ValueKey(fieldId),
@@ -352,7 +384,10 @@ class _DomixiAuthPageState extends State<DomixiAuthPage> {
           controller: controller,
           obscureText: obscureText,
           keyboardType: keyboardType,
-          decoration: InputDecoration(hintText: hint),
+          decoration: InputDecoration(
+            hintText: hint,
+            suffixIcon: suffixIcon,
+          ),
         ),
       ],
     );

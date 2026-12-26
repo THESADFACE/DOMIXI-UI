@@ -4,6 +4,16 @@ Tất cả các thay đổi quan trọng của dự án **DOMIXI** đều đư�
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+### Added
+- Hoàn thiện thiết kế **6 trang đầy đủ cho cả Laptop (1440×900) và iPhone (393×852)** trên Figma (`Wf9Zmonwx8mpoWtntDRBT2`) cùng 8 component tái sử dụng mới (Sidebar, Bottom Tab Bar 5 mục, Topbar, Audio Guard Card, Waveform Player, Botanical Tree Guard, 3-Part Insight Card, Privacy Row) và trang lưu trữ `99 · Archive (v0.2.0)`.
+- **Thanh điều hướng thích ứng (`REQ-NAV-01`)** cho cả `web_client/` và `flutter_client/`: Left Sidebar 6 mục + Topbar trên Laptop (`≥ 960px`); Bottom Tab Bar 5 mục (nút Ghi âm nổi bật ở giữa) + nút Hồ sơ trên Topbar cho iPhone (`< 960px`).
+- **Audio Guard, WavCodec & Nghe lại Cục bộ (`REQ-VOICE-03`)**: ghi âm Micro thật + tải file `.wav` fallback + mẫu Demo 1-Click, kiểm tra chất lượng Audio Guard (thời lượng, hữu hạn, im lặng, clipping, SNR), Nghe lại tức thời kèm sóng âm, Nhật ký 14 ngày & **Dual-Waveform A/B Replay** lưu cục bộ (IndexedDB/Memory, **0 byte raw audio** gửi ra mạng).
+- **Voice Garden & Tree Guard (`REQ-GAME-03`)**: cây thực vật 5 giai đoạn vẽ bằng SVG/`CustomPainter`, đổi tên cây, nút **Nghỉ hôm nay** không phạt streak, **Khiên Tree Guard** (khởi đầu 2, +1 mỗi 5 ngày streak, tối đa 3) và thẻ Tổng kết 7 ngày thực tế.
+- **Voice Insight 3 Phần & Research Lab Sandbox (`REQ-AI-03`)**: thẻ ngôn ngữ tự nhiên (*Quan sát – Bối cảnh – Gợi ý*), cảnh báo an toàn khẩn cấp khi chọn `dyspnea`, ngăn kéo thông số kỹ thuật thu gọn mặc định và khu vực Research Lab Sandbox gắn nhãn `MINH HỌA NGHIÊN CỨU`.
+- **Trung tâm Quyền riêng tư (`REQ-SEC-03`)**: tách biệt Chế độ Demo (3 mẫu WAV tổng hợp nghe được) & Chế độ Cá nhân/Nghiên cứu (trống trung thực), Đồng ý 3 tầng, mô phỏng Offline Sync + Flush, **Xuất dữ liệu 1-Click** và **Xóa tận gốc 1-Click (Cascade Hard-Delete)**.
+- Nâng cấp Semantic UI Block Registry lên `v1.1.0` (**101 khối UI**, bảo toàn 100% 49 ID `v0.2.0`), thêm `docs/proposals/PROP-20261226-02_full-6page-navigation-garden-guard-and-replay.md` và `docs/updates/2026-12-26_v0.3.0_full-6page-ui-navigation-tree-guard-and-replay.md`.
+
 ## [0.2.0] - 2026-12-26
 ### Added
 - Thiết kế **Figma song ngữ Việt – Anh** hoàn chỉnh cho cả **Laptop (1440×900)** và **iPhone (393×852)** tại `https://www.figma.com/design/Wf9Zmonwx8mpoWtntDRBT2` kèm bộ `DOMIXI Tokens` (30 variables) và component nút trượt chuyển đổi ngôn ngữ `domixi-cmp-lang-slider` (`VI ⇄ EN`).
