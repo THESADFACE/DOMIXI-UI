@@ -37,6 +37,16 @@ final class AuthController extends ChangeNotifier {
     setMode(_mode == AuthMode.signIn ? AuthMode.signUp : AuthMode.signIn);
   }
 
+  void clearErrorForField(String field) {
+    if (_invalidField != field) return;
+    _invalidField = null;
+    _errorMessageKey = null;
+    if (_status == AsyncFlowStatus.error) {
+      _status = AsyncFlowStatus.idle;
+    }
+    notifyListeners();
+  }
+
   Future<bool> submit({
     required String emailRaw,
     required String passwordRaw,

@@ -27,7 +27,7 @@ final class PrivacyConsentState {
 }
 
 final class AppModeAndPrivacyController extends ChangeNotifier {
-  DomixiAppMode _mode = DomixiAppMode.demo;
+  DomixiAppMode _mode = DomixiAppMode.personal;
   PrivacyConsentState _consent = const PrivacyConsentState();
 
   DomixiAppMode get mode => _mode;

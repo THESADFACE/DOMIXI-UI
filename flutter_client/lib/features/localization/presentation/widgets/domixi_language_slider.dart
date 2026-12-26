@@ -69,49 +69,52 @@ class DomixiLanguageSlider extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          key: const ValueKey(DomixiUiIds.ctrlLangOptVi),
-                          borderRadius:
-                              BorderRadius.circular(DomixiTokens.radiusPill),
-                          onTap: () => controller.setLanguage(AppLanguage.vi),
-                          child: Center(
-                            child: Text(
-                              AppLanguage.vi.shortLabel,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: isEn
-                                    ? DomixiTokens.textMuted
-                                    : DomixiTokens.textOnDark,
+                  Material(
+                    type: MaterialType.transparency,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: InkWell(
+                            key: const ValueKey(DomixiUiIds.ctrlLangOptVi),
+                            borderRadius:
+                                BorderRadius.circular(DomixiTokens.radiusPill),
+                            onTap: () => controller.setLanguage(AppLanguage.vi),
+                            child: Center(
+                              child: Text(
+                                AppLanguage.vi.shortLabel,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: isEn
+                                      ? DomixiTokens.textMuted
+                                      : DomixiTokens.textOnDark,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      Expanded(
-                        child: InkWell(
-                          key: const ValueKey(DomixiUiIds.ctrlLangOptEn),
-                          borderRadius:
-                              BorderRadius.circular(DomixiTokens.radiusPill),
-                          onTap: () => controller.setLanguage(AppLanguage.en),
-                          child: Center(
-                            child: Text(
-                              AppLanguage.en.shortLabel,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: isEn
-                                    ? DomixiTokens.textOnDark
-                                    : DomixiTokens.textMuted,
+                        Expanded(
+                          child: InkWell(
+                            key: const ValueKey(DomixiUiIds.ctrlLangOptEn),
+                            borderRadius:
+                                BorderRadius.circular(DomixiTokens.radiusPill),
+                            onTap: () => controller.setLanguage(AppLanguage.en),
+                            child: Center(
+                              child: Text(
+                                AppLanguage.en.shortLabel,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: isEn
+                                      ? DomixiTokens.textOnDark
+                                      : DomixiTokens.textMuted,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
