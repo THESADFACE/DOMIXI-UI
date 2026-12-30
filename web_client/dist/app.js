@@ -2859,7 +2859,7 @@ class LocalAndApiScreeningGateway extends HealthScreeningGateway {
   }
 
   async screen(payload, bearerToken) {
-    if (typeof fetch === 'function') {
+    if (typeof fetch === 'function' && ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) {
       try {
         const res = await fetch(`${this._apiBaseUrl}/v1/voice/screen`, {
           method: 'POST',
@@ -2940,7 +2940,7 @@ class LocalAndApiScreeningGateway extends HealthScreeningGateway {
       });
     }
 
-    if (typeof fetch === 'function') {
+    if (typeof fetch === 'function' && ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) {
       try {
         const res = await fetch(`${this._apiBaseUrl}/v1/study/records`, {
           method: 'POST',
@@ -2990,7 +2990,7 @@ class LocalAndApiScreeningGateway extends HealthScreeningGateway {
   }
 
   async fetchStudySummary(bearerToken) {
-    if (typeof fetch === 'function') {
+    if (typeof fetch === 'function' && ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname)) {
       try {
         const res = await fetch(`${this._apiBaseUrl}/v1/study/summary`, {
           method: 'GET',
